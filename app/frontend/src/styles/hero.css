@@ -60,10 +60,49 @@ h1, h2, h3, h4 { font-family: var(--fuente-titulos); }
 .boton-principal { color: #000; background: var(--menta); box-shadow: 0 0 30px color-mix(in srgb, var(--menta) 30%, transparent); }
 :root[data-theme='light'] .boton-principal { color: #fff; }
 .boton-principal:hover { transform: translateY(-2px); }
+.boton-estrella:focus-visible { outline: 3px solid var(--menta); outline-offset: 4px; }
 .boton-secundario { color: var(--texto); background: var(--vidrio); border: 1px solid var(--linea); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 0 1.5rem; }
 .boton-secundario:hover { border-color: var(--linea-activa); }
 .boton:active { transform: scale(0.98); }
 .boton-icono { width: 48px; min-width: 48px; padding: 0; }
+
+/* ── Brillo giratorio del botón Descargar CV ── */
+@property --angulo-brillo {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes brillo-girar {
+  to { --angulo-brillo: 360deg; }
+}
+
+.boton-cv {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+}
+
+.boton-cv::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angulo-brillo),
+    transparent 25%,
+    var(--menta) 38%,
+    color-mix(in srgb, var(--azul) 55%, var(--menta)) 43%,
+    transparent 52%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: brillo-girar 2.6s linear infinite;
+  pointer-events: none;
+}
 
 /* ── Maqueta glass del hero + tarjetas flotantes ── */
 .hero-maqueta { grid-column: 8 / 13; position: relative; animation: panel-entrada 900ms 100ms cubic-bezier(0.4, 0, 0.2, 1) both; }

@@ -2,7 +2,9 @@
 @import './styles/ambient.css';
 @import './styles/layout.css';
 @import './styles/navigation.css';
+@import './styles/star-border.css';
 @import './styles/hero.css';
+@import './styles/marquee.css';
 @import './styles/sections.css';
 @import './styles/projects.css';
 @import './styles/experience.css';

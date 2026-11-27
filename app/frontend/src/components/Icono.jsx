@@ -2,10 +2,12 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import {
   ArrowDown01Icon,
   ArrowUpRight01Icon,
+  Briefcase01Icon,
   Cancel01Icon,
   ChevronDownIcon,
   Copy01Icon,
   GithubIcon,
+  Layers01Icon,
   Linkedin01Icon,
   Mail01Icon,
   MapPinIcon,
@@ -14,6 +16,7 @@ import {
   Sun01Icon,
   Tick02Icon,
   TrophyIcon,
+  UserIcon,
 } from '@hugeicons/core-free-icons';
 
 function crearIcono(icono) {
@@ -24,7 +27,10 @@ function crearIcono(icono) {
 
 export const ArrowDown = crearIcono(ArrowDown01Icon);
 export const ArrowUpRight = crearIcono(ArrowUpRight01Icon);
+export const Briefcase = crearIcono(Briefcase01Icon);
 export const Check = crearIcono(Tick02Icon);
+export const Layers = crearIcono(Layers01Icon);
+export const User = crearIcono(UserIcon);
 export const ChevronDown = crearIcono(ChevronDownIcon);
 export const Copy = crearIcono(Copy01Icon);
 export const Github = crearIcono(GithubIcon);

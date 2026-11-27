@@ -32,8 +32,8 @@
 
   :root[data-theme='light'] .menu { background: #ffffff; }
   .menu.menu-abierto { display: grid; animation: menu-entrada 200ms cubic-bezier(0.4, 0, 0.2, 1) both; }
-  .menu a { min-height: 44px; padding: 12px; font-size: 0.84rem; }
-  .menu .menu-contacto { margin: 4px 0 0; text-align: center; background: var(--hover); }
+  .menu .nav-enlace { width: 100%; justify-content: flex-start; min-height: 44px; padding: 12px; font-size: 0.84rem; }
+  .menu .nav-etiqueta { max-width: none; opacity: 1; }
   .nav-utilidades { margin-inline-start: auto; }
 
   @keyframes menu-entrada {
@@ -60,6 +60,8 @@
 @media (max-width: 480px) {
   .hero-acciones { display: grid; grid-template-columns: 1fr 1fr; }
   .hero-acciones .boton-principal { grid-column: 1 / -1; }
+  .hero-acciones .star-border-host { grid-column: 1 / -1; }
+  .hero-acciones .star-border-host .boton-principal { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -73,6 +75,8 @@
   .formacion-hitos ol,
   .menu.menu-abierto { animation: none; }
   .maqueta-foco { display: none; }
+  .boton-cv::before { animation: none; }
+  .nav-etiqueta { transition-duration: 0.01ms; }
   .boton,
   .proyecto-tarjeta,
   .proyecto-tarjeta-boton,

@@ -1,0 +1,114 @@
+/* ── Marquesina de tecnologías ── */
+.marquee-tecnologias {
+  display: grid;
+  gap: 16px;
+  padding: 4px 0 clamp(28px, 4vh, 44px);
+}
+
+.marquee-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--texto-tenue);
+}
+
+.marquee-cabecera .mono { color: var(--menta); }
+.marquee-cabecera-linea { flex: 1; height: 1px; background: var(--linea); }
+
+.marquee {
+  --marquee-gap: 12px;
+  display: grid;
+  gap: 12px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+}
+
+.marquee-fila { overflow: hidden; }
+
+.marquee-pista {
+  display: flex;
+  width: max-content;
+  animation: marquee-izquierda var(--marquee-duracion, 42s) linear infinite;
+}
+
+.marquee-fila[data-direccion='derecha'] .marquee-pista {
+  --marquee-duracion: 52s;
+  animation-name: marquee-derecha;
+}
+
+.marquee-tecnologias:hover .marquee-pista,
+.marquee-tecnologias:focus-within .marquee-pista { animation-play-state: paused; }
+
+@keyframes marquee-izquierda {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marquee-derecha {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.marquee-grupo {
+  display: flex;
+  gap: var(--marquee-gap);
+  margin: 0;
+  padding: 0 var(--marquee-gap) 0 0;
+  list-style: none;
+}
+
+.marquee-chip {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  width: 112px;
+  min-height: 88px;
+  padding: 12px 10px;
+  background: var(--vidrio);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-xs);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.marquee-chip-sigla {
+  font-family: var(--fuente-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--menta);
+}
+
+.marquee-chip-nombre {
+  font-size: 0.7rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 760px) {
+  .marquee-chip { width: 96px; min-height: 76px; padding: 10px 8px; }
+  .marquee-chip-nombre { font-size: 0.66rem; }
+}
+
+@media (max-width: 480px) {
+  .marquee { --marquee-gap: 10px; }
+  .marquee-chip { width: 84px; min-height: 68px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-fila { overflow: visible; }
+  .marquee-pista { display: block; width: auto; animation: none; }
+  .marquee-grupo { flex-wrap: wrap; padding: 0; }
+  .marquee-grupo[aria-hidden='true'] { display: none; }
+}
+
+@media (forced-colors: active) {
+  .marquee-chip { border: 1px solid CanvasText; }
+}

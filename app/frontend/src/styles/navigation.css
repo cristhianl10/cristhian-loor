@@ -44,19 +44,21 @@
   align-items: center;
   gap: 2px;
   margin: 0;
-  padding: 4px 8px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--linea);
+  padding: 2px;
+  background: transparent;
+  border: 0;
   border-radius: 999px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
-:root[data-theme='light'] .menu { background: rgba(16, 24, 40, 0.045); }
-
-.menu a {
-  min-height: 38px;
-  padding: 9px 15px;
+.nav-enlace {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
   color: color-mix(in srgb, var(--texto) 74%, transparent);
   border-radius: 999px;
   text-decoration: none;
@@ -66,9 +68,34 @@
   transition: color 160ms ease-out, background 160ms ease-out;
 }
 
-.menu a:hover,
-.menu a[aria-current='location'] { color: var(--texto); background: var(--hover); }
-.menu .menu-contacto { color: var(--texto); font-weight: 600; }
+.nav-enlace:hover,
+.nav-enlace[aria-current='location'] { color: var(--texto); }
+.nav-enlace svg { position: relative; z-index: 1; flex-shrink: 0; transition: color 160ms ease-out; }
+.nav-enlace:hover svg { color: var(--menta); }
+
+.nav-pill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--menta) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--menta) 34%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--menta) 16%, transparent);
+}
+
+:root[data-theme='light'] .nav-pill { background: color-mix(in srgb, var(--menta) 10%, transparent); }
+
+.nav-etiqueta {
+  position: relative;
+  z-index: 1;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 220ms cubic-bezier(0.4, 0, 0.2, 1), opacity 160ms ease-out;
+}
+
+.nav-enlace:focus-visible .nav-etiqueta,
+.nav-enlace[aria-current='location'] .nav-etiqueta { max-width: 9rem; opacity: 1; }
 
 .nav-utilidades { display: flex; align-items: center; gap: 10px; margin-inline-start: 2px; padding-right: 4px; }
 .nav-idioma {

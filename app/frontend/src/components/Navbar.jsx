@@ -1,11 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, Moon, Sun, X } from './Icono';
+import { motion, useReducedMotion } from 'motion/react';
+import { Briefcase, Layers, Mail, Menu, Moon, Sun, User, X } from './Icono';
+
+const ICONOS = {
+  '#proyectos': Layers,
+  '#experiencia': Briefcase,
+  '#perfil': User,
+  '#contacto': Mail,
+};
 
 function Navbar({ enlaces, interfaz, idioma, tema, cambiarIdioma, cambiarTema }) {
   const [abierto, setAbierto] = useState(false);
   const [seccionActiva, setSeccionActiva] = useState('');
   const botonMenu = useRef(null);
   const navegacion = useRef(null);
+  const reducirMovimiento = useReducedMotion();
 
   useEffect(() => {
     const cerrarConEscape = (evento) => {
@@ -42,16 +51,35 @@ function Navbar({ enlaces, interfaz, idioma, tema, cambiarIdioma, cambiarTema })
 
   const etiquetaIdioma = idioma === 'es' ? interfaz.cambiarAIngles : interfaz.cambiarAEspanol;
   const etiquetaTema = tema === 'dark' ? interfaz.activarModoClaro : interfaz.activarModoOscuro;
+  const destinos = [...enlaces, { etiqueta: interfaz.menuContacto, destino: '#contacto' }];
+  const resorte = reducirMovimiento
+    ? { duration: 0 }
+    : { type: 'spring', stiffness: 500, damping: 40 };
 
   return (
     <header className="cabecera">
       <nav className="navegacion" ref={navegacion} aria-label={interfaz.navegacionPrincipal}>
         <a className="marca" href="#inicio" aria-label={interfaz.irInicio}><img className="marca-logo" src="/logo.png" alt="" width="48" height="40" /></a>
         <div className={`menu ${abierto ? 'menu-abierto' : ''}`} id="menu-principal">
-          {enlaces.map((enlace) => (
-            <a key={enlace.destino} href={enlace.destino} aria-current={seccionActiva === enlace.destino ? 'location' : undefined} onClick={() => setAbierto(false)}>{enlace.etiqueta}</a>
-          ))}
-          <a className="menu-contacto" href="#contacto" aria-current={seccionActiva === '#contacto' ? 'location' : undefined} onClick={() => setAbierto(false)}>{interfaz.menuContacto}</a>
+          {destinos.map((enlace) => {
+            const Icono = ICONOS[enlace.destino] ?? Layers;
+            const activo = seccionActiva === enlace.destino;
+            return (
+              <a
+                key={enlace.destino}
+                className="nav-enlace"
+                href={enlace.destino}
+                aria-current={activo ? 'location' : undefined}
+                aria-label={enlace.etiqueta}
+                title={enlace.etiqueta}
+                onClick={() => setAbierto(false)}
+              >
+                {activo && <motion.span className="nav-pill" layoutId="nav-pill" aria-hidden="true" transition={resorte} />}
+                <Icono aria-hidden="true" size={18} />
+                <span className="nav-etiqueta">{enlace.etiqueta}</span>
+              </a>
+            );
+          })}
         </div>
         <div className="nav-utilidades">
           <button className="nav-idioma" type="button" aria-label={etiquetaIdioma} title={etiquetaIdioma} onClick={cambiarIdioma}>{idioma.toUpperCase()}</button>

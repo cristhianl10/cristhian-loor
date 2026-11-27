@@ -18,6 +18,8 @@ import MotionController from './components/MotionController';
 import Navbar from './components/Navbar';
 import ProjectGrid from './components/ProjectGrid';
 import SectionHeading from './components/SectionHeading';
+import StarBorder from './components/StarBorder';
+import TechMarquee from './components/TechMarquee';
 
 const transicionBoton = { duration: 0.16, ease: [0.4, 0, 0.2, 1] };
 
@@ -34,7 +36,7 @@ function Etiquetas({ items, etiqueta, variante = '' }) {
   return <ul className={`etiquetas ${variante}`} aria-label={etiqueta}>{items.map((item) => <li key={item}>{item}</li>)}</ul>;
 }
 
-function Hero({ contenido }) {
+function Hero({ contenido, tema }) {
   const { persona, presentacion, interfaz } = contenido;
   const [primero, ...resto] = persona.nombreProfesional.split(' ');
   const maquetaRef = useRef(null);
@@ -61,8 +63,26 @@ function Hero({ contenido }) {
         <p className="hero-rol">{persona.rol}</p>
         <p className="hero-descripcion">{presentacion.descripcion}</p>
         <div className="hero-acciones" aria-label={interfaz.enlacesPrincipales}>
-          <motion.a className="boton boton-principal" href="#proyectos" transition={transicionBoton} {...interaccion}>{presentacion.acciones.proyectos}<ArrowDown aria-hidden="true" size={17} /></motion.a>
-          <motion.a className="boton boton-secundario" href={persona.cv} download="Cristhian-Loor-CV.pdf" transition={transicionBoton} {...interaccion}>{presentacion.acciones.cv}<ArrowDown aria-hidden="true" size={17} /></motion.a>
+          <StarBorder
+            as="a"
+            className="boton boton-principal boton-estrella"
+            href="#proyectos"
+            theme={tema}
+            color={tema === 'dark' ? '#ffffff' : '#08735a'}
+            trailColor={tema === 'dark' ? '#84f5ce' : '#08735a'}
+            borderColor="var(--menta)"
+            duration={5}
+            thickness={1.4}
+            radius={999}
+            trailLength={0.26}
+            stars={1}
+            glow={0.65}
+            hover="lap"
+            clickPulse
+          >
+            {presentacion.acciones.proyectos}<ArrowDown aria-hidden="true" size={17} />
+          </StarBorder>
+          <motion.a className="boton boton-secundario boton-cv" href={persona.cv} download="Cristhian-Loor-CV.pdf" transition={transicionBoton} {...interaccion}>{presentacion.acciones.cv}<ArrowDown aria-hidden="true" size={17} /></motion.a>
           <motion.a className="boton boton-secundario boton-icono" href={persona.github} target="_blank" rel="noreferrer" title={presentacion.acciones.github} aria-label={`${presentacion.acciones.github}, ${interfaz.abrirNuevaPestana}`} transition={transicionBoton} {...interaccionIcono}><Github aria-hidden="true" size={18} /></motion.a>
           <motion.a className="boton boton-secundario boton-icono" href={persona.linkedin} target="_blank" rel="noreferrer" title={presentacion.acciones.linkedin} aria-label={`${presentacion.acciones.linkedin}, ${interfaz.abrirNuevaPestana}`} transition={transicionBoton} {...interaccionIcono}><Linkedin aria-hidden="true" size={18} /></motion.a>
         </div>
@@ -306,7 +326,8 @@ function App() {
       <div className="capsula">
         <main id="contenido-principal" tabIndex={-1}>
           <MotionController etiqueta={contenido.interfaz.progresoLectura} />
-          <Hero contenido={contenido} />
+          <Hero contenido={contenido} tema={tema} />
+          <TechMarquee items={contenido.stack} etiqueta={contenido.interfaz.tecnologias} />
           <Proyectos contenido={contenido} />
           <Experiencia contenido={contenido} />
           <Perfil contenido={contenido} />
