@@ -96,22 +96,24 @@ Space Grotesk sostiene títulos y lectura; JetBrains Mono marca etiquetas, índi
 - Cápsula flotante negra en modo oscuro y blanca en modo claro, con 40px de radio.
 - Haz aurora de gradientes cónicos detrás del contenido, con parallax de puntero.
 - Superficies de vidrio de 32px, controles en píldora y etiquetas mono.
-- Un grupo de proyectos backend, con APIs, lógica de negocio y persistencia.
+- Un grupo de proyectos full stack, conectando APIs, lógica de negocio, persistencia e interfaces.
 - Perfil fusionado: Sobre mí, UX Research y Formación en una sola sección.
+- Jerarquía visual diferenciada: sección de Experiencia en bloque contrastado (banded section) y Contacto como cabina integrada.
 
 ## Colors
 
-La interfaz usa un lienzo negro y una cápsula obsidiana (`#0c0c0c`) en modo oscuro; en modo claro invierte la cápsula a blanco sobre el mismo exterior oscuro. Las superficies translúcidas y las líneas de un píxel construyen profundidad sin depender de sombras generales.
+La interfaz usa un lienzo oscuro y una cápsula obsidiana (`#0b0f19`) en modo oscuro; en modo claro utiliza un fondo arquitectónico pizarra claro (`#f1f5f9`) con cápsula blanca (`#ffffff`) y tarjetas con sombras sutiles que garantizan relieve y separación real entre secciones.
 
-- **Lienzo** (`#000000`): fondo exterior de la página y base del haz aurora.
-- **Cápsula** (`#0c0c0c` / `#ffffff`): contenedor principal de la lectura.
-- **Vidrio** (`rgba(255, 255, 255, 0.03)`) y **vidrio intenso** (`rgba(255, 255, 255, 0.07)`): tarjetas, navegación y controles.
-- **Línea** (`rgba(255, 255, 255, 0.1)`): bordes, divisiones y límites de capas.
-- **Texto principal** (`#ebebeb`), **suave** (`rgba(235, 235, 235, 0.6)`) y **tenue** (`#7d8698`): tres niveles de lectura.
-- **Menta de señal** (`#84f5ce`): acciones, foco, verificación y énfasis técnico.
+- **Lienzo** (`#060811` en oscuro / `#f1f5f9` en claro): fondo exterior de la página y base del haz aurora.
+- **Cápsula** (`#0b0f19` / `#ffffff`): contenedor principal de la lectura.
+- **Banda de sección** (`#0e1424` / `#f4f7fb`): bloque contrastado que separa visualmente la Experiencia del resto de la página.
+- **Tarjetas y superficies**: vidrio tonal en oscuro, blanco sólido con relieve (`#ffffff`) en claro.
+- **Línea** (`rgba(255, 255, 255, 0.09)` / `rgba(15, 23, 42, 0.09)`): bordes y divisiones.
+- **Texto principal** (`#f3f4f6` / `#0f172a`), **suave** (`rgba(243, 244, 246, 0.7)` / `#475569`) y **tenue** (`#94a3b8` / `#64748b`): tres niveles de lectura con contraste WCAG AAA.
+- **Menta de señal** (`#84f5ce` en oscuro / `#08735a` en claro): acciones, foco, verificación y énfasis técnico.
 - **Azul** (`#7db4ff`) y **violeta** (`#b4a2ff`): diagramas de flujo, capas y variación ambiental del haz.
 - **Ámbar** (`#ffc66d`): token reservado; no tiene superficie destacada en la interfaz actual.
-- **Modo claro**: cápsula `#ffffff`, texto `#101828`, texto suave `rgba(23, 37, 63, 0.84)` y menta funcional `#08735a`.
+- **Modo claro**: fondo `#f1f5f9`, cápsula `#ffffff`, texto `#0f172a`, texto suave `#475569` y menta funcional `#08735a`.
 
 **Regla de señal:** el color indica función o significado; no se distribuye como adorno uniforme.
 
@@ -181,7 +183,7 @@ El fondo combina un halo radial y tres haces cónicos con menta, azul y violeta,
 
 ### Icons
 
-Los iconos provienen de Hugeicons y se renderizan con `strokeWidth` de 1.7. No se usan como decoración: acompañan acciones, estados y metadatos.
+Los iconos de interfaz se implementan como SVG inline con `strokeWidth` de 1.7 (estilo Hugeicons) y los logotipos de tecnologías provienen de Simple Icons. No se usan como decoración: acompañan acciones, estados y metadatos.
 
 ## Accessibility
 
@@ -196,7 +198,7 @@ Los iconos provienen de Hugeicons y se renderizan con `strokeWidth` de 1.7. No s
 ### Do:
 
 - **Do** mantener los proyectos como evidencia dominante y explicar la arquitectura dentro de cada caso.
-- **Do** conservar el grupo backend y la retícula 2x2 con expansión a ancho completo.
+- **Do** conservar la retícula 2x2 de proyectos con expansión a ancho completo.
 - **Do** reservar menta para acciones, foco y señales técnicas verificables.
 - **Do** respetar `prefers-reduced-motion` y conservar el contenido visible sin animación.
 - **Do** usar píldoras para controles y etiquetas, y `32px` para superficies de contenido.

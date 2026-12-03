@@ -1,9 +1,9 @@
 export const contenidoEs = {
   locale: 'es',
   metadata: {
-    title: 'Cristhian Loor | Desarrollador Backend',
+    title: 'Cristhian Loor | Desarrollador Full Stack',
     description:
-      'Portafolio de Cristhian Loor, desarrollador backend con experiencia en Java, Spring Boot y C#/.NET. APIs REST, bases de datos y CI/CD.',
+      'Portafolio de Cristhian Loor, desarrollador full stack con base en backend: Java, Spring Boot y C#/.NET, APIs REST, bases de datos e interfaces.',
     author: 'Cristhian José Loor Quimí',
     url: 'https://cristhian-loor.vercel.app/es',
     image: 'https://cristhian-loor.vercel.app/social-card.png',
@@ -11,12 +11,12 @@ export const contenidoEs = {
   persona: {
     nombreCompleto: 'Cristhian José Loor Quimí',
     nombreProfesional: 'Cristhian Loor',
-    rol: 'Desarrollador Backend · Java / Spring Boot / .NET',
+    rol: 'Desarrollador Full Stack · Java / Spring Boot / .NET',
     ubicacion: 'Guayaquil, Ecuador',
     correo: 'cristhian.loor05@outlook.com',
     github: 'https://github.com/cristhianl10',
     linkedin: 'https://www.linkedin.com/in/cristhian-loor/',
-    cv: '/cv-cristhian-loor.pdf',
+    cv: 'https://1drv.ms/b/c/5ca728de0a3b9990/IQDPq--N9Rw_Qaqg0UlPDxqOATJbUHupTpsHBsw1CYHhkFU?e=vE4fcj',
     idiomas: ['Español nativo', 'Inglés intermedio'],
   },
   navegacion: [
@@ -58,14 +58,14 @@ export const contenidoEs = {
     correoCopiado: 'Correo copiado',
   },
   presentacion: {
-    etiqueta: '// BACKEND — JAVA / SPRING BOOT / .NET',
+    etiqueta: '// FULL STACK — BACKEND + INTERFAZ',
     descripcion:
-      'Experiencia en backend con Java, Spring Boot y .NET: APIs REST, autenticación, bases de datos y CI/CD. Enfoque en lógica de negocio, persistencia y servicios mantenibles.',
+      'Desarrollo full stack con base sólida en backend: APIs REST, autenticación, bases de datos y CI/CD. Conecto lógica de negocio, persistencia e interfaz para entregar flujos completos y mantenibles.',
     panel: {
       titulo: 'Enfoque técnico',
-      nucleo: 'Backend',
-      principales: ['Java / Spring Boot', 'C# / .NET'],
-      flujo: ['API', 'Lógica', 'Datos'],
+      nucleo: 'Full Stack',
+      principales: ['Java / Spring Boot', 'C# / .NET', 'Interfaces'],
+      flujo: ['Interfaz', 'API', 'Datos'],
     },
     capasVisual: ['Negocio', 'Dominio', 'Aplicación', 'API'],
     acciones: {
@@ -78,33 +78,25 @@ export const contenidoEs = {
   stack: [
     'Java',
     'Spring Boot',
-    'C#',
-    'ASP.NET Core',
+    '.NET',
+    'React',
+    'Angular',
     'PostgreSQL',
-    'MySQL',
     'Docker',
-    'Flyway',
-    'Supabase',
-    'Python',
-    'NumPy',
+    'Kubernetes',
     'AWS',
-    'Terraform',
-    'GitLab',
     'Jenkins',
-    'SonarQube',
-    'OpenShift',
-    'Figma',
   ],
   seccionProyectos: {
     etiqueta: '// TRABAJO',
     titulo: 'Trabajo seleccionado.',
     descripcion:
-      'APIs, reglas de negocio y persistencia. Abre un proyecto para ver arquitectura, decisiones y enlaces.',
+      'APIs, reglas de negocio, persistencia e interfaz. Abre un proyecto para ver arquitectura, decisiones y enlaces.',
     grupos: {
-      backend: {
-        etiqueta: '// BACKEND',
-        titulo: 'Proyectos backend',
-        descripcion: 'Lógica de negocio, APIs y datos. Cada proyecto muestra su arquitectura, decisiones y enlaces.',
+      fullstack: {
+        etiqueta: '// FULL STACK',
+        titulo: 'Proyectos full stack',
+        descripcion: 'Lógica de negocio, APIs, datos e interfaz. Cada proyecto muestra su arquitectura, decisiones y enlaces.',
       },
     },
   },
@@ -231,7 +223,7 @@ export const contenidoEs = {
     etiqueta: '// EXPERIENCIA',
     titulo: 'Experiencia profesional.',
     descripcion:
-      'Experiencia backend en Global Hitss Ecuador desde septiembre de 2026: microservicios Java, migraciones y despliegues controlados.',
+      'Experiencia en Global Hitss Ecuador desde septiembre de 2026: microservicios Java, migraciones y despliegues controlados.',
     puestos: [
       {
         empresa: 'Global Hitss Ecuador',
@@ -282,19 +274,19 @@ export const contenidoEs = {
     ],
   },
   sobreMi: {
-    titulo: 'El software más allá de la interfaz.',
+    titulo: 'Del dato a la interfaz.',
     parrafos: [
-      'Me interesa construir software con reglas de negocio y datos bien delimitados. Disfruto convertir requisitos ambiguos en modelos claros y flujos testeables.',
-      'Complemento el backend con UX Research para entender el problema antes de implementar.',
+      'Me interesa construir software de extremo a extremo: reglas de negocio, datos e interfaz bien delimitados. Disfruto convertir requisitos ambiguos en modelos claros y flujos testeables.',
+      'Conecto backend e interfaz, y aplico UX Research para entender el problema antes de implementar.',
     ],
-    aspectos: ['Arquitectura de software', 'Lógica de negocio', 'Gestión de datos', 'Investigación UX'],
+    aspectos: ['Desarrollo full stack', 'Arquitectura de software', 'Lógica de negocio', 'Investigación UX'],
   },
   formacion: {
     titulo: 'Formación',
     programa: 'Ingeniería en Software',
     institucion: 'Universidad de Guayaquil',
-    periodo: '2023 — Actualidad · 7.º semestre',
-    estado: 'Cursando el 7.º semestre de Ingeniería en Software.',
+    periodo: '2023 — Actualidad',
+    estado: 'Cursando Ingeniería en Software.',
     idiomasTitulo: 'Idiomas',
     hitosTitulo: 'Cursos y certificaciones',
     hitos: [
@@ -311,7 +303,7 @@ export const contenidoEs = {
     ubicacionEtiqueta: 'Ubicación',
   },
   pie: {
-    descripcion: 'Desarrollador Backend · Guayaquil, Ecuador',
+    descripcion: 'Desarrollador Full Stack · Guayaquil, Ecuador',
     volver: 'Volver al inicio',
     marca: 'CRISTHIAN',
     derechos: '© 2026 Cristhian Loor — Todos los derechos reservados',

@@ -15,6 +15,13 @@ function ProjectGrid({ proyectos, interfaz }) {
     setActivo((actual) => (actual === id ? null : id));
   };
 
+  const manejarTeclado = (evento, id, abierto) => {
+    if (evento.key !== 'Escape' || !abierto) return;
+    evento.stopPropagation();
+    setActivo(null);
+    document.getElementById(`boton-${id}`)?.focus();
+  };
+
   return (
     <div className="proyectos-reticula">
       {proyectos.map((proyecto) => {
@@ -25,6 +32,7 @@ function ProjectGrid({ proyectos, interfaz }) {
             className={`proyecto-tarjeta${abierto ? ' proyecto-tarjeta-abierta' : ''}`}
             key={proyecto.id}
             data-foco
+            onKeyDown={(evento) => manejarTeclado(evento, proyecto.id, abierto)}
             transition={{ duration: reducirMovimiento ? 0 : 0.32, ease: [0.16, 1, 0.3, 1] }}
             whileHover={!abierto && !reducirMovimiento ? { y: -2 } : undefined}
           >

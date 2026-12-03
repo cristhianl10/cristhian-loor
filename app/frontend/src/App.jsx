@@ -23,6 +23,19 @@ import TechMarquee from './components/TechMarquee';
 
 const transicionBoton = { duration: 0.16, ease: [0.4, 0, 0.2, 1] };
 
+const formatearUrlCv = (url) => {
+  if (!url) return '#';
+  const matchFile = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (matchFile) {
+    return `https://drive.google.com/uc?export=download&id=${matchFile[1]}`;
+  }
+  const matchOpen = url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
+  if (matchOpen) {
+    return `https://drive.google.com/uc?export=download&id=${matchOpen[1]}`;
+  }
+  return url;
+};
+
 const obtenerPreferencia = (clave, alternativa, valoresPermitidos) => {
   try {
     const valor = localStorage.getItem(clave);
@@ -82,7 +95,7 @@ function Hero({ contenido, tema }) {
           >
             {presentacion.acciones.proyectos}<ArrowDown aria-hidden="true" size={17} />
           </StarBorder>
-          <motion.a className="boton boton-secundario boton-cv" href={persona.cv} download="Cristhian-Loor-CV.pdf" transition={transicionBoton} {...interaccion}>{presentacion.acciones.cv}<ArrowDown aria-hidden="true" size={17} /></motion.a>
+          <motion.a className="boton boton-secundario boton-cv" href={formatearUrlCv(persona.cv)} target="_blank" rel="noreferrer" download="CV-Cristhian-Loor.pdf" aria-label={`${presentacion.acciones.cv}, ${interfaz.abrirNuevaPestana}`} transition={transicionBoton} {...interaccion}>{presentacion.acciones.cv}<ArrowDown aria-hidden="true" size={17} /></motion.a>
           <motion.a className="boton boton-secundario boton-icono" href={persona.github} target="_blank" rel="noreferrer" title={presentacion.acciones.github} aria-label={`${presentacion.acciones.github}, ${interfaz.abrirNuevaPestana}`} transition={transicionBoton} {...interaccionIcono}><Github aria-hidden="true" size={18} /></motion.a>
           <motion.a className="boton boton-secundario boton-icono" href={persona.linkedin} target="_blank" rel="noreferrer" title={presentacion.acciones.linkedin} aria-label={`${presentacion.acciones.linkedin}, ${interfaz.abrirNuevaPestana}`} transition={transicionBoton} {...interaccionIcono}><Linkedin aria-hidden="true" size={18} /></motion.a>
         </div>
@@ -91,7 +104,7 @@ function Hero({ contenido, tema }) {
       <div className="hero-maqueta">
         <div className="maqueta" ref={maquetaRef} onPointerMove={seguirPuntero} aria-label={presentacion.panel.titulo}>
           <span className="maqueta-foco" aria-hidden="true" />
-          <div className="maqueta-barra" aria-hidden="true"><i /><i /><i /><span className="mono">backend.core</span></div>
+          <div className="maqueta-barra" aria-hidden="true"><i /><i /><i /><span className="mono">fullstack.core</span></div>
           <div className="maqueta-nucleo"><span className="mono">{presentacion.panel.nucleo}</span>{presentacion.panel.principales.map((item) => <strong key={item}>{item}</strong>)}</div>
           <div className="maqueta-flujo" aria-hidden="true">{presentacion.panel.flujo.map((item, indice) => <div key={item}><span>{item}</span>{indice < presentacion.panel.flujo.length - 1 && <i />}</div>)}</div>
           <div className="maqueta-pie"><span className="mono">{persona.ubicacion}</span></div>
@@ -103,30 +116,38 @@ function Hero({ contenido, tema }) {
 
 function Proyectos({ contenido }) {
   const { seccionProyectos, proyectos, interfaz } = contenido;
-  const { grupos } = seccionProyectos;
   return (
     <section className="seccion proyectos" id="proyectos" aria-labelledby="titulo-proyectos">
       <SectionHeading id="titulo-proyectos" etiqueta={seccionProyectos.etiqueta} titulo={seccionProyectos.titulo} descripcion={seccionProyectos.descripcion} />
-      <div className="grupo-proyectos" aria-labelledby="titulo-backend">
-        <header className="grupo-proyectos-cabecera">
-          <span className="mono">{grupos.backend.etiqueta}</span>
-          <h3 id="titulo-backend">{grupos.backend.titulo}</h3>
-          <p>{grupos.backend.descripcion}</p>
-        </header>
-        <ProjectGrid proyectos={proyectos} interfaz={interfaz} />
-      </div>
+      <ProjectGrid proyectos={proyectos} interfaz={interfaz} />
     </section>
   );
 }
 
-function Experiencia({ contenido }) {
+function Experiencia({ contenido, tema }) {
   const { experiencia, interfaz } = contenido;
   return (
     <section className="seccion experiencia" id="experiencia" aria-labelledby="titulo-experiencia">
       <SectionHeading id="titulo-experiencia" etiqueta={experiencia.etiqueta} titulo={experiencia.titulo} descripcion={experiencia.descripcion} />
       <div className="experiencia-lista">
         {experiencia.puestos.map((puesto) => (
-          <article className="experiencia-puesto" data-foco key={`${puesto.empresa}-${puesto.rol}`}>
+          <StarBorder
+            as="article"
+            className="experiencia-puesto"
+            data-foco
+            key={`${puesto.empresa}-${puesto.rol}`}
+            theme={tema}
+            color={tema === 'dark' ? '#ffffff' : '#08735a'}
+            trailColor={tema === 'dark' ? '#84f5ce' : '#08735a'}
+            borderColor="var(--menta)"
+            duration={8}
+            thickness={1.2}
+            radius={28}
+            trailLength={0.2}
+            stars={1}
+            glow={0.4}
+            hover="lap"
+          >
             <header className="experiencia-cabecera">
               <div>
                 <h3>{puesto.rol}</h3>
@@ -139,7 +160,7 @@ function Experiencia({ contenido }) {
               {puesto.puntos.map((punto) => <li key={punto}><span>{punto}</span></li>)}
             </ul>
             <Etiquetas items={puesto.tecnologias} etiqueta={interfaz.tecnologias} />
-          </article>
+          </StarBorder>
         ))}
       </div>
     </section>
@@ -214,27 +235,33 @@ function Contacto({ contenido }) {
 
   return (
     <section className="seccion contacto" id="contacto" aria-labelledby="titulo-contacto">
-      <div className="contacto-intro" data-reveal="slice"><span className="mono">{contacto.etiqueta}</span><h2 id="titulo-contacto">{contacto.titulo}</h2><p>{contacto.descripcion}</p></div>
-      <div className="contacto-enlaces" data-reveal="flow">
-        <div className="contacto-correo-fila">
-          <a className="contacto-correo" data-foco href={`mailto:${persona.correo}`}><Mail aria-hidden="true" size={18} />{persona.correo}<ArrowUpRight aria-hidden="true" size={17} /></a>
-          <motion.button
-            className="contacto-copiar"
-            type="button"
-            onClick={copiarCorreo}
-            aria-label={copiado ? interfaz.correoCopiado : interfaz.copiarCorreo}
-            whileTap={reducirMovimiento ? undefined : { scale: 0.97 }}
-            whileHover={reducirMovimiento ? undefined : { y: -1 }}
-            transition={transicionBoton}
-          >
-            {copiado ? <Check aria-hidden="true" size={18} /> : <Copy aria-hidden="true" size={18} />}
-            <span>{copiado ? interfaz.correoCopiado : interfaz.copiarCorreo}</span>
-          </motion.button>
-          <span className="solo-lector" role="status" aria-live="polite">{copiado ? interfaz.correoCopiado : ''}</span>
+      <div className="contacto-contenedor">
+        <div className="contacto-intro" data-reveal="slice">
+          <span className="mono contacto-etiqueta">{contacto.etiqueta}</span>
+          <h2 id="titulo-contacto">{contacto.titulo}</h2>
+          <p>{contacto.descripcion}</p>
         </div>
-        <a data-foco href={persona.linkedin} target="_blank" rel="noreferrer" aria-label={`LinkedIn, ${interfaz.abrirNuevaPestana}`}><Linkedin aria-hidden="true" size={18} />LinkedIn<ArrowUpRight aria-hidden="true" size={17} /></a>
-        <a data-foco href={persona.github} target="_blank" rel="noreferrer" aria-label={`GitHub, ${interfaz.abrirNuevaPestana}`}><Github aria-hidden="true" size={18} />GitHub<ArrowUpRight aria-hidden="true" size={17} /></a>
-        <p data-foco><MapPin aria-hidden="true" size={18} /><span><small>{contacto.ubicacionEtiqueta}</small>{persona.ubicacion}</span></p>
+        <div className="contacto-enlaces" data-reveal="flow">
+          <div className="contacto-correo-fila">
+            <a className="contacto-correo" data-foco href={`mailto:${persona.correo}`}><Mail aria-hidden="true" size={18} />{persona.correo}<ArrowUpRight aria-hidden="true" size={17} /></a>
+            <motion.button
+              className="contacto-copiar"
+              type="button"
+              onClick={copiarCorreo}
+              aria-label={copiado ? interfaz.correoCopiado : interfaz.copiarCorreo}
+              whileTap={reducirMovimiento ? undefined : { scale: 0.97 }}
+              whileHover={reducirMovimiento ? undefined : { y: -1 }}
+              transition={transicionBoton}
+            >
+              {copiado ? <Check aria-hidden="true" size={18} /> : <Copy aria-hidden="true" size={18} />}
+              <span>{copiado ? interfaz.correoCopiado : interfaz.copiarCorreo}</span>
+            </motion.button>
+            <span className="solo-lector" role="status" aria-live="polite">{copiado ? interfaz.correoCopiado : ''}</span>
+          </div>
+          <a data-foco href={persona.linkedin} target="_blank" rel="noreferrer" aria-label={`LinkedIn, ${interfaz.abrirNuevaPestana}`}><Linkedin aria-hidden="true" size={18} />LinkedIn<ArrowUpRight aria-hidden="true" size={17} /></a>
+          <a data-foco href={persona.github} target="_blank" rel="noreferrer" aria-label={`GitHub, ${interfaz.abrirNuevaPestana}`}><Github aria-hidden="true" size={18} />GitHub<ArrowUpRight aria-hidden="true" size={17} /></a>
+          <p data-foco><MapPin aria-hidden="true" size={18} /><span><small>{contacto.ubicacionEtiqueta}</small>{persona.ubicacion}</span></p>
+        </div>
       </div>
     </section>
   );
@@ -294,7 +321,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = tema;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'light' ? '#f4f7fb' : '#000000');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'light' ? '#f1f5f9' : '#060811');
     try { localStorage.setItem('portfolio-tema', tema); } catch { /* La preferencia sigue funcionando durante la sesión. */ }
   }, [tema]);
 
@@ -329,7 +356,7 @@ function App() {
           <Hero contenido={contenido} tema={tema} />
           <TechMarquee items={contenido.stack} etiqueta={contenido.interfaz.tecnologias} />
           <Proyectos contenido={contenido} />
-          <Experiencia contenido={contenido} />
+          <Experiencia contenido={contenido} tema={tema} />
           <Perfil contenido={contenido} />
           <Contacto contenido={contenido} />
         </main>

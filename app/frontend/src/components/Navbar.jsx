@@ -59,7 +59,7 @@ function Navbar({ enlaces, interfaz, idioma, tema, cambiarIdioma, cambiarTema })
   return (
     <header className="cabecera">
       <nav className="navegacion" ref={navegacion} aria-label={interfaz.navegacionPrincipal}>
-        <a className="marca" href="#inicio" aria-label={interfaz.irInicio}><img className="marca-logo" src="/logo.png" alt="" width="48" height="40" /></a>
+        <a className="marca" href="#inicio" aria-label={interfaz.irInicio}><span className="marca-texto">Cristhian <span>Loor</span></span></a>
         <div className={`menu ${abierto ? 'menu-abierto' : ''}`} id="menu-principal">
           {destinos.map((enlace) => {
             const Icono = ICONOS[enlace.destino] ?? Layers;

@@ -17,8 +17,6 @@
 
 .marquee {
   --marquee-gap: 12px;
-  display: grid;
-  gap: 12px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
   mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
@@ -32,22 +30,12 @@
   animation: marquee-izquierda var(--marquee-duracion, 42s) linear infinite;
 }
 
-.marquee-fila[data-direccion='derecha'] .marquee-pista {
-  --marquee-duracion: 52s;
-  animation-name: marquee-derecha;
-}
-
 .marquee-tecnologias:hover .marquee-pista,
 .marquee-tecnologias:focus-within .marquee-pista { animation-play-state: paused; }
 
 @keyframes marquee-izquierda {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
-}
-
-@keyframes marquee-derecha {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
 }
 
 .marquee-grupo {
@@ -59,43 +47,65 @@
 }
 
 .marquee-chip {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 6px;
-  width: 112px;
-  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 118px;
+  min-height: 84px;
   padding: 12px 10px;
   background: var(--vidrio);
   border: 1px solid var(--linea);
   border-radius: var(--radio-xs);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  transition: border-color 160ms ease-out, background 160ms ease-out;
 }
 
+.marquee-chip:hover {
+  background: var(--hover);
+  border-color: var(--linea-activa);
+}
+
+.marquee-chip-logo {
+  width: 26px;
+  height: 26px;
+  color: var(--texto);
+  transition: color 160ms ease-out;
+}
+
+.marquee-chip:hover .marquee-chip-logo { color: var(--menta); }
+
 .marquee-chip-sigla {
-  font-family: var(--fuente-mono);
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
   color: var(--menta);
+  font-family: var(--fuente-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .marquee-chip-nombre {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 500;
   line-height: 1.2;
   text-align: center;
   color: var(--texto-suave);
 }
 
 @media (max-width: 760px) {
-  .marquee-chip { width: 96px; min-height: 76px; padding: 10px 8px; }
-  .marquee-chip-nombre { font-size: 0.66rem; }
+  .marquee-chip { width: 104px; min-height: 76px; padding: 10px 8px; }
+  .marquee-chip-nombre { font-size: 0.68rem; }
 }
 
 @media (max-width: 480px) {
   .marquee { --marquee-gap: 10px; }
-  .marquee-chip { width: 84px; min-height: 68px; }
+  .marquee-chip { width: 92px; min-height: 70px; }
+  .marquee-chip-logo { width: 24px; height: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -103,9 +113,9 @@
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .marquee-fila { overflow: visible; }
-  .marquee-pista { display: block; width: auto; animation: none; }
-  .marquee-grupo { flex-wrap: wrap; padding: 0; }
+  .marquee-fila { overflow-x: auto; overflow-y: hidden; }
+  .marquee-pista { display: flex; width: max-content; animation: none; }
+  .marquee-grupo { flex-wrap: nowrap; padding: 0; }
   .marquee-grupo[aria-hidden='true'] { display: none; }
 }
 

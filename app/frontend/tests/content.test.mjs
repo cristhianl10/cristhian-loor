@@ -9,15 +9,17 @@ for (const [locale, content] of [['es', contenidoEs], ['en', contenidoEn]]) {
     assert.equal(content.locale, locale);
   });
   test(`${locale}: hero CV`, () => {
-    assert.equal(content.persona.cv, '/cv-cristhian-loor.pdf');
+    assert.ok(content.persona.cv);
+    assert.match(content.persona.cv, /^https:\/\/(1drv\.ms|drive\.google\.com)\//);
     assert.ok(content.presentacion.acciones.cv);
   });
-  test(`${locale}: contact email matches CV`, () => assert.equal(content.persona.correo, 'cristhian.loor05@outlook.com'));
-  test(`${locale}: backend positioning and progressive disclosure data`, () => {
-    assert.ok(content.seccionProyectos.grupos.backend.titulo);
-    assert.equal(content.seccionProyectos.grupos.frontend, undefined);
-    assert.match(content.persona.rol, /Backend/);
-    assert.ok(!/junior|full ?stack/i.test(content.persona.rol));
+  test(`${locale}: contact email`, () => assert.equal(content.persona.correo, 'cristhian.loor05@outlook.com'));
+  test(`${locale}: full stack positioning and progressive disclosure data`, () => {
+    assert.ok(content.seccionProyectos.grupos.fullstack.titulo);
+    assert.equal(content.seccionProyectos.grupos.backend, undefined);
+    assert.match(content.persona.rol, /Full Stack/i);
+    assert.match(content.metadata.title, /Full Stack/i);
+    assert.ok(!/junior/i.test(content.persona.rol));
     assert.ok(!/Angular|React|JavaScript|TypeScript/i.test(content.presentacion.descripcion));
     assert.ok(content.proyectos.every(({ resumen, tecnologias }) => resumen && tecnologias.length));
   });

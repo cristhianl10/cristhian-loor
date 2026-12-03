@@ -3,8 +3,8 @@
 ## Estado actual
 
 ### Frontend
-- SPA bilingüe (es/en) con React 18, Vite, CSS con design tokens y Hugeicons.
-- Secciones: Hero, Proyectos backend, Experiencia, Perfil fusionado con UX Research y Formación, Contacto y Footer.
+- SPA bilingüe (es/en) con React 18, Vite, CSS con design tokens, Motion, Simple Icons e iconos SVG inline.
+- Secciones: Hero, Marquesina de tecnologías, Proyectos, Experiencia, Perfil fusionado con UX Research y Formación, Contacto y Footer.
 - Modo claro/oscuro persistente, navegación responsive, teclado, `prefers-reduced-motion`, SEO por idioma y JSON-LD.
 
 ### Contenido centralizado
@@ -13,7 +13,7 @@ Archivos: `app/frontend/src/content/es.js` y `app/frontend/src/content/en.js`.
 ```javascript
 {
   persona: { nombreCompleto, nombreProfesional, rol, ubicacion, correo, github, linkedin, cv, idiomas },
-  seccionProyectos: { grupos: { backend }, proyectos[] },
+  seccionProyectos: { grupos: { fullstack }, proyectos[] },
   experiencia: { puestos: [{ empresa, rol, periodo, resumen, puntos[], tecnologias[] }] },
   ux: { casos: [{ nombre, tipo, puntos[], tecnologias[] }] },
   formacion: { programa, institucion, periodo, estado, hitos[] },

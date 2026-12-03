@@ -1,9 +1,87 @@
-/* ── Secciones ── */
-.seccion { position: relative; z-index: 1; padding: clamp(36px, 4vw, 56px) 0; }
-.encabezado-seccion { display: grid; gap: 10px; margin-bottom: 24px; max-width: 760px; }
-.encabezado-etiqueta { color: var(--menta); }
-.encabezado-seccion h2 { margin: 0; font-size: clamp(1.9rem, 1.3rem + 2vw, 2.9rem); line-height: 1.08; letter-spacing: -0.045em; font-weight: 700; text-wrap: balance; }
-.encabezado-seccion p { max-width: 56ch; margin: 0; color: var(--texto-suave); line-height: 1.6; }
+/* ── Secciones con ritmo y jerarquía ── */
+.seccion {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(68px, 8vw, 116px);
+  scroll-margin-top: 80px;
+}
+
+.seccion + .seccion {
+  border-top: 1px solid var(--linea);
+}
+
+/* Indicador sutil de cambio de sección */
+.seccion + .seccion::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: min(480px, 60%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--menta) 50%, transparent), transparent);
+  transform: translateX(-50%);
+}
+
+/* ── Experiencia como bloque acentuado / banded section ── */
+.seccion.experiencia {
+  background: var(--banda-seccion);
+  border-top: 1px solid var(--banda-borde);
+  border-bottom: 1px solid var(--banda-borde);
+  margin-inline: calc(-1 * min(32px, 3.5vw));
+  padding-inline: min(32px, 3.5vw);
+  border-radius: var(--radio-lg);
+}
+
+:root[data-theme='light'] .seccion.experiencia {
+  background: var(--banda-seccion);
+  border-color: var(--banda-borde);
+}
+
+/* ── Encabezados de sección con jerarquía definida ── */
+.encabezado-seccion {
+  display: grid;
+  gap: 12px;
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+  max-width: none;
+}
+
+.encabezado-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--menta);
+  font-family: var(--fuente-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.encabezado-etiqueta::after {
+  content: '';
+  width: min(200px, 28vw);
+  height: 1px;
+  background: linear-gradient(90deg, var(--linea-activa), transparent);
+}
+
+.encabezado-seccion h2 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(2.2rem, 1.4rem + 2.4vw, 3.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.048em;
+  font-weight: 700;
+  color: var(--texto);
+  text-wrap: balance;
+}
+
+.encabezado-seccion p {
+  max-width: 58ch;
+  margin: 0;
+  font-size: clamp(0.95rem, 0.9rem + 0.4vw, 1.05rem);
+  color: var(--texto-suave);
+  line-height: 1.65;
+}
 
 /* ── Spotlight que sigue al cursor en tarjetas ── */
 [data-foco] { position: relative; }
@@ -19,5 +97,5 @@
 }
 [data-foco]:hover::before,
 [data-foco]:focus-within::before { opacity: 1; }
-:root[data-theme='light'] [data-foco]::before { background: radial-gradient(360px circle at var(--f-x, 50%) var(--f-y, 50%), color-mix(in srgb, var(--menta) 16%, transparent), transparent 68%); }
+:root[data-theme='light'] [data-foco]::before { background: radial-gradient(360px circle at var(--f-x, 50%) var(--f-y, 50%), color-mix(in srgb, var(--menta) 14%, transparent), transparent 68%); }
 @media (pointer: coarse) { [data-foco]::before { display: none; } }

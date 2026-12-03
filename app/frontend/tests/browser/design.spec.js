@@ -121,6 +121,10 @@ test('mobile menu and open project pass WCAG A/AA checks', async ({ page }) => {
   await expect(page.locator('#detalle-payflow')).toBeVisible();
   audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(audit.violations.map(v => v.id)).toEqual([]);
+  await page.locator('#boton-payflow').focus();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#detalle-payflow')).toHaveCount(0);
+  await expect(page.locator('#boton-payflow')).toBeFocused();
 });
 
 test('default motion, skip link, theme and language controls remain usable', async ({ page }) => {

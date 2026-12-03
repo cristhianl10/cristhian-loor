@@ -1,5 +1,11 @@
-/* ── Footer obsidian + watermark ── */
-.pie-pagina { position: relative; overflow: clip; background: #000000; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+/* ── Footer + watermark ── */
+.pie-pagina {
+  position: relative;
+  overflow: clip;
+  background: var(--fondo);
+  border-top: 1px solid var(--linea);
+  transition: background-color 220ms ease-out, border-color 220ms ease-out;
+}
 .pie-marca {
   position: absolute;
   inset: auto 0 -4vw;
@@ -15,6 +21,10 @@
   user-select: none;
 }
 
+:root[data-theme='light'] .pie-marca {
+  color: rgba(15, 23, 42, 0.045);
+}
+
 .pie-contenido { position: relative; width: min(calc(100% - 32px), var(--ancho)); margin-inline: auto; padding: clamp(36px, 4vw, 56px) 0 28px; }
 .pie-inferior {
   display: grid;
@@ -22,11 +32,11 @@
   align-items: center;
   gap: 20px;
   padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--linea);
 }
 
 .pie-inferior nav { display: flex; flex-wrap: wrap; gap: 0 12px; }
-.pie-inferior nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: rgba(255, 255, 255, 0.6); text-decoration: none; font-size: 0.82rem; }
+.pie-inferior nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: var(--texto-suave); text-decoration: none; font-size: 0.82rem; transition: color 160ms ease-out; }
 .pie-inferior nav a:hover { color: var(--menta); }
 .pie-social { display: flex; gap: 10px; }
 .pie-social a {
@@ -34,11 +44,11 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  color: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--texto-suave);
+  border: 1px solid var(--chip-borde);
   border-radius: 50%;
   transition: border-color 160ms ease-out, color 160ms ease-out, transform 160ms ease-out;
 }
 
 .pie-social a:hover { color: var(--menta); border-color: var(--linea-activa); transform: translateY(-2px); }
-.pie-inferior p { justify-self: end; margin: 0; color: rgba(255, 255, 255, 0.62); font-family: var(--fuente-mono); font-size: 11px; line-height: 1.5; letter-spacing: 0.12em; text-transform: uppercase; text-align: end; }
+.pie-inferior p { justify-self: end; margin: 0; color: var(--texto-suave); font-family: var(--fuente-mono); font-size: 11px; line-height: 1.5; letter-spacing: 0.12em; text-transform: uppercase; text-align: end; }

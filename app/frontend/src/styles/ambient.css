@@ -10,10 +10,27 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #000000;
+  background: var(--fondo);
+  transition: background-color 240ms ease-out;
 }
 
-:root[data-theme='light'] .aurora { background: #0a0d16; }
+:root[data-theme='light'] .aurora {
+  background: #f1f5f9;
+  --aurora-menta: #a7f3d0;
+  --aurora-azul: #bae6fd;
+  --aurora-violeta: #ddd6fe;
+}
+
+:root[data-theme='light'] .aurora-halo {
+  opacity: 0.35;
+  filter: blur(52px);
+}
+
+:root[data-theme='light'] .aurora-haz {
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  filter: blur(60px);
+}
 
 .aurora::after {
   content: '';

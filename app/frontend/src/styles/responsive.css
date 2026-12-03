@@ -1,6 +1,5 @@
 /* ── Responsive ── */
 @media (max-width: 1080px) {
-  .contacto { grid-template-columns: 1fr; }
   .pie-inferior { grid-template-columns: 1fr; gap: 16px; }
   .pie-inferior p { justify-self: start; text-align: start; }
 }
@@ -45,8 +44,9 @@
   .hero { padding: 44px 0 40px; }
   .hero h1 { font-size: clamp(3rem, 15vw, 4.6rem); }
   .hero-ubicacion { display: flex; margin: 0 0 16px; }
-  .seccion { padding: 36px 0; }
-  .encabezado-seccion { margin-bottom: 22px; }
+  .seccion { padding-block: 56px; }
+  .encabezado-seccion { margin-bottom: 26px; }
+  .encabezado-etiqueta::after { width: min(160px, 34vw); }
   .contacto-enlaces { grid-template-columns: 1fr; }
   .contacto-correo-fila { grid-template-columns: 1fr; }
   .contacto-enlaces .contacto-correo { grid-column: auto; }

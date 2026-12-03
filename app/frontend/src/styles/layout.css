@@ -8,7 +8,12 @@
   border: 1px solid var(--linea);
   border-radius: var(--radio-xl);
   box-shadow: 0 30px 120px var(--sombra);
-  transition: background-color 220ms ease-out, border-color 220ms ease-out;
+  transition: background-color 220ms ease-out, border-color 220ms ease-out, box-shadow 220ms ease-out;
+}
+
+:root[data-theme='light'] .capsula {
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 20px 60px -15px rgba(15, 23, 42, 0.08), 0 0 1px rgba(15, 23, 42, 0.08);
 }
 
 .capsula::before {
@@ -17,11 +22,8 @@
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(ellipse 78% 52% at 46% -16%, color-mix(in srgb, var(--menta) 8%, transparent), transparent 66%),
-    radial-gradient(ellipse 48% 38% at 86% 2%, color-mix(in srgb, var(--azul) 7%, transparent), transparent 70%),
-    linear-gradient(color-mix(in srgb, var(--texto) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--texto) 5%, transparent) 1px, transparent 1px);
-  background-size: auto, auto, 60px 60px, 60px 60px;
+    radial-gradient(ellipse 78% 52% at 46% -16%, color-mix(in srgb, var(--menta) 6%, transparent), transparent 66%),
+    radial-gradient(ellipse 48% 38% at 86% 2%, color-mix(in srgb, var(--azul) 5%, transparent), transparent 70%);
   mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 100%);
 }

@@ -12,11 +12,11 @@ Personas que visitan el portfolio para comprender y evaluar el perfil técnico d
 
 ## Product Purpose
 
-Presentar de forma directa a Cristhian Loor como desarrollador backend con experiencia profesional en Global Hitss Ecuador, enfocado en Java/Spring Boot y C#/.NET, APIs REST, bases de datos y CI/CD, con complemento en UX Research. El portfolio debe permitir entender rápidamente quién es, qué experiencia tiene, qué decisiones técnicas existen detrás de sus proyectos, su experiencia actual y el segundo lugar obtenido en la Hackathon Universidad Politécnica Salesiana × ÉPICO Guayaquil con iBatch Financial Operations.
+Presentar de forma directa a Cristhian Loor como desarrollador full stack con sólida base en backend (Java/Spring Boot, C#/.NET, APIs REST, bases de datos y CI/CD), desarrollo de interfaces modernas y experiencia profesional en Global Hitss Ecuador, con complemento en UX Research. El portfolio debe permitir entender rápidamente quién es, qué experiencia tiene, qué decisiones técnicas existen detrás de sus proyectos, su experiencia actual y el segundo lugar obtenido en la Hackathon Universidad Politécnica Salesiana × ÉPICO Guayaquil con iBatch Financial Operations.
 
 ## Positioning
 
-El portfolio demuestra capacidades mediante cuatro proyectos reales y sus fundamentos técnicos, no mediante afirmaciones genéricas, métricas personales, servicios comerciales ni niveles subjetivos de dominio.
+El portfolio demuestra capacidades como desarrollador full stack mediante cuatro proyectos reales y sus fundamentos técnicos, no mediante afirmaciones genéricas, métricas personales, servicios comerciales ni niveles subjetivos de dominio.
 
 ## Operating Context
 
@@ -31,7 +31,7 @@ La experiencia es un sitio web responsive bilingüe en español e inglés, con p
 - Los proyectos prioritarios son PayFlow, iBatch Financial Operations, Banco Horizonte — Gestión de Reclamos y Noche Cero.
 - Cristhian Loor trabaja como Pasante de Desarrollo de Software en Global Hitss Ecuador desde septiembre de 2026, con microservicios Spring Boot, APIs REST, migraciones Java, CI/CD y despliegues en OpenShift.
 - iBatch Financial Operations obtuvo el segundo lugar en la Hackathon Universidad Politécnica Salesiana × ÉPICO Guayaquil; este es el único reconocimiento de ese tipo confirmado. Noche Cero fue finalista de hackathon.
-- Cristhian Loor estudia Ingeniería en Software en la Universidad de Guayaquil desde 2023 y cursa actualmente el 7.º semestre. No existe una fecha de graduación confirmada.
+- Cristhian Loor estudia Ingeniería en Software en la Universidad de Guayaquil desde 2023. No existe una fecha de graduación confirmada.
 - La investigación y el diseño UX se limitan a los proyectos académicos Catequesis y GOB.EC, con Figma, OpenAI Whisper, User Personas y User Journey Mapping.
 - La interfaz debe ofrecer HTML semántico, navegación por teclado, estados de foco, accesibilidad, SEO básico, metadata, rendimiento y adaptación a escritorio y dispositivos móviles.
 - No se deben inventar experiencia laboral, años de experiencia, clientes, métricas, testimonios, certificaciones, premios, servicios, funcionalidades ni tecnologías.
@@ -42,7 +42,7 @@ La experiencia es un sitio web responsive bilingüe en español e inglés, con p
 - Nombre profesional: Cristhian Loor.
 - Ubicación: Guayaquil, Ecuador.
 - Voz profesional, concreta y basada en hechos verificables.
-- Enfoque principal: desarrollo backend con Java/Spring Boot y C#/.NET, APIs REST, lógica de negocio, persistencia y despliegues.
+- Enfoque principal: desarrollo full stack con sólida base en backend (Java/Spring Boot y C#/.NET), APIs REST, lógica de negocio, persistencia, interfaces e integraciones.
 - Evitar frases genéricas, adjetivos promocionales no comprobables y copy corporativo vacío.
 - Conservar los nombres oficiales de tecnologías, patrones y proyectos.
 

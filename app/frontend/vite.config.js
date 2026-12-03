@@ -24,4 +24,14 @@ const metadataDesdeContenido = {
 
 export default defineConfig({
   plugins: [metadataDesdeContenido, react()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom'],
+          'motion': ['motion/react'],
+        },
+      },
+    },
+  },
 });

@@ -1,23 +1,15 @@
-const SIGLAS = {
-  Java: 'JV',
-  'Spring Boot': 'SP',
-  'C#': 'C#',
-  'ASP.NET Core': 'NET',
-  PostgreSQL: 'PG',
-  MySQL: 'MY',
-  Docker: 'DK',
-  Flyway: 'FW',
-  Supabase: 'SB',
-  Python: 'PY',
-  NumPy: 'NP',
-  AWS: 'AWS',
-  Terraform: 'TF',
-  GitLab: 'GL',
-  Jenkins: 'JK',
-  SonarQube: 'SQ',
-  OpenShift: 'OS',
-  Figma: 'FG',
-};
+import { useReducedMotion } from 'motion/react';
+import { TECH_ICONS } from './techIcons';
+
+function IconoTecnologia({ nombre }) {
+  const icono = TECH_ICONS[nombre];
+  if (!icono) return <span className="marquee-chip-sigla" aria-hidden="true">{nombre.slice(0, 2).toUpperCase()}</span>;
+  return (
+    <svg className="marquee-chip-logo" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={icono.path} fill="currentColor" />
+    </svg>
+  );
+}
 
 function Grupo({ items, etiqueta, duplicado = false }) {
   return (
@@ -28,7 +20,7 @@ function Grupo({ items, etiqueta, duplicado = false }) {
     >
       {items.map((nombre) => (
         <li className="marquee-chip" key={nombre}>
-          <span className="marquee-chip-sigla" aria-hidden="true">{SIGLAS[nombre] ?? nombre.slice(0, 2).toUpperCase()}</span>
+          <IconoTecnologia nombre={nombre} />
           <span className="marquee-chip-nombre">{nombre}</span>
         </li>
       ))}
@@ -36,21 +28,8 @@ function Grupo({ items, etiqueta, duplicado = false }) {
   );
 }
 
-function Fila({ items, etiqueta, direccion }) {
-  return (
-    <div className="marquee-fila" data-direccion={direccion}>
-      <div className="marquee-pista">
-        <Grupo items={items} etiqueta={etiqueta} />
-        <Grupo items={items} duplicado />
-      </div>
-    </div>
-  );
-}
-
 function TechMarquee({ items = [], etiqueta = 'Tecnologías' }) {
-  const mitad = Math.ceil(items.length / 2);
-  const filaUno = items.slice(0, mitad);
-  const filaDos = items.slice(mitad);
+  const reducirMovimiento = useReducedMotion();
 
   if (!items.length) return null;
 
@@ -61,8 +40,12 @@ function TechMarquee({ items = [], etiqueta = 'Tecnologías' }) {
         <span className="marquee-cabecera-linea" aria-hidden="true" />
       </div>
       <div className="marquee">
-        <Fila items={filaUno} etiqueta={etiqueta} direccion="izquierda" />
-        {filaDos.length > 0 && <Fila items={filaDos} etiqueta={etiqueta} direccion="derecha" />}
+        <div className="marquee-fila" tabIndex={reducirMovimiento ? 0 : undefined} role={reducirMovimiento ? 'group' : undefined} aria-label={reducirMovimiento ? etiqueta : undefined}>
+          <div className="marquee-pista">
+            <Grupo items={items} etiqueta={etiqueta} />
+            <Grupo items={items} duplicado />
+          </div>
+        </div>
       </div>
     </section>
   );
