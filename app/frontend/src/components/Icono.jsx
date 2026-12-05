@@ -17,6 +17,12 @@ export function ArrowDown({ size, ...p }) {
 export function ArrowUpRight({ size, ...p }) {
   return <Icono size={size} {...p}><path d="M7 17 17 7M7 7h10v10" /></Icono>;
 }
+export function ArrowLeft({ size, ...p }) {
+  return <Icono size={size} {...p}><path d="M19 12H5M11 18l-6-6 6-6" /></Icono>;
+}
+export function ArrowRight({ size, ...p }) {
+  return <Icono size={size} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></Icono>;
+}
 export function Briefcase({ size, ...p }) {
   return <Icono size={size} {...p}><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M12 12v4M10 14h4" /></Icono>;
 }

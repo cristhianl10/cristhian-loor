@@ -34,4 +34,19 @@ for (const [locale, content] of [['es', contenidoEs], ['en', contenidoEn]]) {
     assert.equal(content.metodologia, undefined);
     assert.ok(!content.navegacion.some(({ destino }) => destino === '#tecnologias' || destino === '#formacion'));
   });
+  test(`${locale}: landings showcase`, () => {
+    assert.ok(content.navegacion.some(({ destino }) => destino === '#landings'));
+    assert.equal(content.landings.length, 2);
+    assert.deepEqual(content.landings.map(({ id }) => id), ['la-caldera', 'marea']);
+    for (const landing of content.landings) {
+      assert.ok(landing.nombre && landing.repositorio && landing.portada);
+      assert.match(landing.repositorio, /^https:\/\/github\.com\/cristhianl10\//);
+      assert.equal(landing.imagenes.length, 6);
+      for (const { src, alt, titulo, descripcion } of landing.imagenes) {
+        assert.match(src, /^\/landings\/[a-z-]+\/[a-z-]+\.webp$/);
+        assert.ok(!/movil|mobile/.test(src));
+        assert.ok(alt && titulo && descripcion);
+      }
+    }
+  });
 }

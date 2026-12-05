@@ -16,6 +16,7 @@ import {
 } from './components/Icono';
 import MotionController from './components/MotionController';
 import Navbar from './components/Navbar';
+import Landings from './components/Landings';
 import ProjectGrid from './components/ProjectGrid';
 import SectionHeading from './components/SectionHeading';
 import StarBorder from './components/StarBorder';
@@ -124,30 +125,14 @@ function Proyectos({ contenido }) {
   );
 }
 
-function Experiencia({ contenido, tema }) {
+function Experiencia({ contenido }) {
   const { experiencia, interfaz } = contenido;
   return (
     <section className="seccion experiencia" id="experiencia" aria-labelledby="titulo-experiencia">
       <SectionHeading id="titulo-experiencia" etiqueta={experiencia.etiqueta} titulo={experiencia.titulo} descripcion={experiencia.descripcion} />
       <div className="experiencia-lista">
         {experiencia.puestos.map((puesto) => (
-          <StarBorder
-            as="article"
-            className="experiencia-puesto"
-            data-foco
-            key={`${puesto.empresa}-${puesto.rol}`}
-            theme={tema}
-            color={tema === 'dark' ? '#ffffff' : '#08735a'}
-            trailColor={tema === 'dark' ? '#84f5ce' : '#08735a'}
-            borderColor="var(--menta)"
-            duration={8}
-            thickness={1.2}
-            radius={28}
-            trailLength={0.2}
-            stars={1}
-            glow={0.4}
-            hover="lap"
-          >
+          <article className="experiencia-puesto" data-foco key={`${puesto.empresa}-${puesto.rol}`}>
             <header className="experiencia-cabecera">
               <div>
                 <h3>{puesto.rol}</h3>
@@ -160,7 +145,7 @@ function Experiencia({ contenido, tema }) {
               {puesto.puntos.map((punto) => <li key={punto}><span>{punto}</span></li>)}
             </ul>
             <Etiquetas items={puesto.tecnologias} etiqueta={interfaz.tecnologias} />
-          </StarBorder>
+          </article>
         ))}
       </div>
     </section>
@@ -356,7 +341,8 @@ function App() {
           <Hero contenido={contenido} tema={tema} />
           <TechMarquee items={contenido.stack} etiqueta={contenido.interfaz.tecnologias} />
           <Proyectos contenido={contenido} />
-          <Experiencia contenido={contenido} tema={tema} />
+          <Landings contenido={contenido} />
+          <Experiencia contenido={contenido} />
           <Perfil contenido={contenido} />
           <Contacto contenido={contenido} />
         </main>
