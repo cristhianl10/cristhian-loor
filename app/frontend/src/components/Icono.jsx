@@ -45,6 +45,9 @@ export function Github({ size, ...p }) {
 export function Layers({ size, ...p }) {
   return <Icono size={size} {...p}><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" /></Icono>;
 }
+export function Layout({ size, ...p }) {
+  return <Icono size={size} {...p}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M9 9v11" /></Icono>;
+}
 export function Linkedin({ size, ...p }) {
   return (
     <Icono size={size} stroke="none" fill="currentColor" {...p}>

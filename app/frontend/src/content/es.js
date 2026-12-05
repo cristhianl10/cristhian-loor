@@ -3,7 +3,7 @@ export const contenidoEs = {
   metadata: {
     title: 'Cristhian Loor | Desarrollador Full Stack',
     description:
-      'Portafolio de Cristhian Loor, desarrollador full stack con base en backend: Java, Spring Boot y C#/.NET, APIs REST, bases de datos e interfaces.',
+      'Portafolio de Cristhian Loor, desarrollador full stack con foco en backend: Java, Spring Boot y C#/.NET, APIs REST, bases de datos y aplicaciones web.',
     author: 'Cristhian José Loor Quimí',
     url: 'https://cristhian-loor.vercel.app/es',
     image: 'https://cristhian-loor.vercel.app/social-card.png',
@@ -23,7 +23,7 @@ export const contenidoEs = {
     { etiqueta: 'Proyectos', destino: '#proyectos' },
     { etiqueta: 'Landings', destino: '#landings' },
     { etiqueta: 'Experiencia', destino: '#experiencia' },
-    { etiqueta: 'Perfil', destino: '#perfil' },
+    { etiqueta: 'Sobre mí', destino: '#perfil' },
   ],
   interfaz: {
     saltarContenido: 'Saltar al contenido principal',
@@ -36,7 +36,7 @@ export const contenidoEs = {
     enlacesPrincipales: 'Enlaces principales',
     tecnologias: 'Tecnologías',
     tecnologiasProyecto: 'Tecnologías del proyecto',
-    aspectosDestacados: 'Aspectos técnicos destacados',
+    aspectosDestacados: 'Detalles técnicos',
     rolesImplementados: 'Roles implementados',
     responsabilidades: 'Responsabilidades',
     capas: 'Capas',
@@ -54,7 +54,7 @@ export const contenidoEs = {
     verDemo: 'Ver demo',
     verApi: 'Ver API',
     verDocumentacion: 'Ver documentación',
-    demoProximamente: 'Demo próximamente',
+    galeriaProyecto: 'Capturas del proyecto',
     verGaleria: 'Ver galería',
     abrirGaleria: 'Abrir galería',
     cerrarGaleria: 'Cerrar galería',
@@ -65,14 +65,14 @@ export const contenidoEs = {
     correoCopiado: 'Correo copiado',
   },
   presentacion: {
-    etiqueta: '// FULL STACK — BACKEND + INTERFAZ',
+    etiqueta: '// DESARROLLO FULL STACK',
     descripcion:
-      'Desarrollo full stack con base sólida en backend: APIs REST, autenticación, bases de datos y CI/CD. Conecto lógica de negocio, persistencia e interfaz para entregar flujos completos y mantenibles.',
+      'Construyo aplicaciones web y móviles que resuelven necesidades reales, con productos claros para el usuario y datos persistentes y seguros.',
     panel: {
       titulo: 'Enfoque técnico',
       nucleo: 'Full Stack',
-      principales: ['Java / Spring Boot', 'C# / .NET', 'Interfaces'],
-      flujo: ['Interfaz', 'API', 'Datos'],
+      principales: ['Diseño / UX', 'Frontend / Next.js', 'Backend / .NET', 'Datos / SQL'],
+      flujo: ['Diseño', 'Código', 'Despliegue'],
     },
     capasVisual: ['Negocio', 'Dominio', 'Aplicación', 'API'],
     acciones: {
@@ -95,15 +95,15 @@ export const contenidoEs = {
     'Jenkins',
   ],
   seccionProyectos: {
-    etiqueta: '// TRABAJO',
-    titulo: 'Trabajo seleccionado.',
+    etiqueta: '// PROYECTOS',
+    titulo: 'Productos que resuelven problemas reales',
     descripcion:
-      'APIs, reglas de negocio, persistencia e interfaz. Abre un proyecto para ver arquitectura, decisiones y enlaces.',
+      'Explora aplicaciones diseñadas para responder a necesidades concretas y conoce las decisiones detrás de cada solución.',
     grupos: {
       fullstack: {
         etiqueta: '// FULL STACK',
         titulo: 'Proyectos full stack',
-        descripcion: 'Lógica de negocio, APIs, datos e interfaz. Cada proyecto muestra su arquitectura, decisiones y enlaces.',
+        descripcion: 'Lógica de negocio, APIs y datos. Cada proyecto muestra cómo está armado y qué decisiones hay detrás.',
       },
     },
   },
@@ -112,12 +112,12 @@ export const contenidoEs = {
       id: 'payflow',
       indice: '01',
       nombre: 'PayFlow — Billetera digital',
-      tipo: 'Transferencias atómicas e idempotentes',
-      resumen: 'Transferencias atómicas e idempotentes con libro contable y JWT.',
+      tipo: 'Una billetera para mover dinero con confianza',
+      resumen: 'Transferencias entre cuentas con saldos consistentes e historial claro.',
       descripcion:
-        'Billetera digital de demostración con registro de usuarios, transferencias entre cuentas e historial de movimientos. El foco está en que el saldo no se descuadre y en que una transferencia no se ejecute dos veces.',
+        'Billetera digital de demostración para enviar dinero entre cuentas, consultar movimientos y mantener la confianza en cada operación. El producto evita transferencias duplicadas y descuadres de saldo.',
       explicacionVisual:
-        'La operación se ejecuta de forma atómica e idempotente; el libro contable registra los movimientos para evitar duplicados y descuadres.',
+        'Cada operación se ejecuta una sola vez y de forma atómica. El libro contable registra los movimientos para evitar duplicados y descuadres.',
       tecnologias: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker', 'Flyway'],
       destacados: [
         'Operaciones atómicas e idempotentes con un libro contable para evitar transferencias duplicadas y descuadres de saldo.',
@@ -134,19 +134,37 @@ export const contenidoEs = {
         demo: 'https://payflow-alpha-brown.vercel.app',
         api: 'https://payflow-backend-p76b.onrender.com',
       },
-      media: { portada: null, alt: 'Diagrama de una transferencia atómica en PayFlow', capturas: [] },
+      media: {
+        portada: null,
+        alt: 'Diagrama de una transferencia atómica en PayFlow',
+        capturas: [
+          { src: '/proyectos/payflow/01-bienvenida.webp', titulo: 'Bienvenida', alt: 'Pantalla de bienvenida de PayFlow', descripcion: 'Acceso a la billetera con inicio de sesión y creación de cuenta.' },
+          { src: '/proyectos/payflow/02-iniciar-sesion.webp', titulo: 'Iniciar sesión', alt: 'Formulario de inicio de sesión de PayFlow', descripcion: 'Acceso con correo y contraseña.' },
+          { src: '/proyectos/payflow/03-registro.webp', titulo: 'Registro', alt: 'Formulario de registro de PayFlow', descripcion: 'Creación de cuenta con validación de datos.' },
+          { src: '/proyectos/payflow/04-recuperar-contrasena.webp', titulo: 'Recuperar contraseña', alt: 'Pantalla de recuperación de contraseña de PayFlow', descripcion: 'Solicitud de recuperación por correo.' },
+          { src: '/proyectos/payflow/05-restablecer-contrasena.webp', titulo: 'Restablecer contraseña', alt: 'Pantalla para restablecer la contraseña en PayFlow', descripcion: 'Definición de una nueva contraseña.' },
+          { src: '/proyectos/payflow/06-verificar-email.webp', titulo: 'Verificar correo', alt: 'Pantalla de verificación de correo de PayFlow', descripcion: 'Confirmación de la cuenta desde el correo.' },
+          { src: '/proyectos/payflow/07-panel-general-inicial.webp', titulo: 'Panel general inicial', alt: 'Panel general de PayFlow al iniciar sesión', descripcion: 'Resumen de la billetera y los movimientos recientes.' },
+          { src: '/proyectos/payflow/08-enviar-dinero.webp', titulo: 'Enviar dinero', alt: 'Formulario para enviar dinero en PayFlow', descripcion: 'Selección de destinatario, monto y referencia.' },
+          { src: '/proyectos/payflow/09-revisar-transferencia.webp', titulo: 'Revisar transferencia', alt: 'Pantalla de revisión de una transferencia en PayFlow', descripcion: 'Confirmación de los datos antes de enviar.' },
+          { src: '/proyectos/payflow/10-comprobante-transferencia.webp', titulo: 'Comprobante', alt: 'Comprobante de una transferencia en PayFlow', descripcion: 'Resultado de la operación con su comprobante.' },
+          { src: '/proyectos/payflow/11-beneficiarios.webp', titulo: 'Beneficiarios', alt: 'Lista de beneficiarios de PayFlow', descripcion: 'Contactos guardados para futuras transferencias.' },
+          { src: '/proyectos/payflow/12-transferencias-programadas.webp', titulo: 'Transferencias programadas', alt: 'Listado de transferencias programadas en PayFlow', descripcion: 'Transferencias con fecha futura y su estado.' },
+          { src: '/proyectos/payflow/13-panel-general.webp', titulo: 'Panel general', alt: 'Panel general completo de PayFlow', descripcion: 'Vista completa de la billetera y el historial.' },
+        ],
+      },
     },
     {
       id: 'ibatch',
       indice: '02',
       nombre: 'iBatch Financial Operations',
-      tipo: 'Procesamiento de transacciones desde archivos CSV',
-      resumen: 'Procesamiento asíncrono de CSV con auditoría y consultas paginadas.',
+      tipo: 'Una consola para procesar cargas financieras',
+      resumen: 'Cargas masivas con avance visible, errores claros y trazabilidad.',
       reconocimiento: 'Segundo lugar en Hackathon',
       contexto:
         'Proyecto desarrollado durante una Hackathon organizada por la Universidad Politécnica Salesiana junto con ÉPICO Guayaquil.',
       descripcion:
-        'Plataforma para cargar, validar y procesar archivos CSV con transacciones financieras, con seguimiento de progreso, auditoría y consultas paginadas.',
+        'Consola operativa para cargar archivos de transacciones, seguir el avance del procesamiento y revisar errores sin perder trazabilidad. El equipo puede consultar los registros y auditar cada carga.',
       tecnologias: ['Java', 'Spring Boot', 'Spring Data JDBC', 'MySQL'],
       destacados: [
         'Procesamiento asíncrono de cargas masivas e inserciones de registros por lotes.',
@@ -164,16 +182,22 @@ export const contenidoEs = {
         api: 'https://ibatch-backend.onrender.com',
         documentacion: 'https://github.com/cristhianl10/iBatch#readme',
       },
-      media: { portada: null, alt: 'Diagrama del procesamiento de transacciones de iBatch', capturas: [] },
+      media: {
+        portada: null,
+        alt: 'Diagrama del procesamiento de transacciones de iBatch',
+        capturas: [
+          { src: '/proyectos/ibatch/home.webp', titulo: 'Inicio de sesión', alt: 'Pantalla de inicio de sesión de iBatch', descripcion: 'Acceso operativo a la consola de procesamiento.' },
+        ],
+      },
     },
     {
       id: 'banco-horizonte',
       indice: '03',
       nombre: 'Banco Horizonte — Gestión de Reclamos',
-      tipo: 'Reglas de prioridad, SLA y estados',
-      resumen: 'Reclamos bancarios con reglas de prioridad, SLA y flujo de estados.',
+      tipo: 'Un centro para ordenar y resolver reclamos',
+      resumen: 'Gestión de reclamos con prioridades claras y seguimiento hasta su resolución.',
       descripcion:
-        'Plataforma para registrar, asignar y dar seguimiento a reclamos bancarios. La prioridad no se asigna de forma aislada: surge de reglas de negocio que también determinan el SLA y condicionan el flujo posterior.',
+        'Centro de gestión para registrar, asignar y seguir reclamos bancarios. Ayuda a los equipos a atender primero los casos urgentes y mantener cada solicitud bajo control hasta su resolución.',
       explicacionVisual:
         'Las reglas acumulan criterios; la prioridad resultante determina el SLA antes de que el reclamo continúe por un flujo de estados controlado.',
       tecnologias: ['C#', 'ASP.NET Core', 'PostgreSQL', 'Supabase'],
@@ -195,17 +219,23 @@ export const contenidoEs = {
         api: 'https://banco-horizonte-api.onrender.com',
         documentacion: 'https://github.com/cristhianl10/banco-horizonte-reclamos/tree/main/docs',
       },
-      media: { portada: null, alt: 'Diagrama del flujo de reclamos bancarios', capturas: [] },
+      media: {
+        portada: null,
+        alt: 'Diagrama del flujo de reclamos bancarios',
+        capturas: [
+          { src: '/proyectos/banco-horizonte/reclamos.webp', titulo: 'Acceso seguro', alt: 'Pantalla de acceso de Banco Horizonte', descripcion: 'Ingreso al centro de operaciones de reclamos.' },
+        ],
+      },
     },
     {
       id: 'noche-cero',
       indice: '04',
       nombre: 'Noche Cero — Simulación epidemiológica',
-      tipo: 'Finalista de hackathon',
-      resumen: 'Simulación SEIR para comparar estrategias de vacunación.',
+      tipo: 'Una herramienta para comparar escenarios de brote',
+      resumen: 'Análisis de estrategias de vacunación para apoyar decisiones públicas.',
       reconocimiento: 'Finalista de hackathon',
       descripcion:
-        'Aplicación web que simula un brote ficticio con un modelo SEIR y compara estrategias de vacunación para una alcaldía.',
+        'Herramienta de análisis para que una alcaldía pueda comparar estrategias de vacunación frente a un brote ficticio y tomar decisiones con base en distintos escenarios.',
       explicacionVisual:
         'El motor SEIR simula escenarios de vacunación; la optimización con NumPy reduce el tiempo de cálculo sin alterar los resultados, verificados por hash.',
       tecnologias: ['Python', 'NumPy', 'AWS', 'Terraform'],
@@ -223,14 +253,20 @@ export const contenidoEs = {
         repositorio: 'https://github.com/Freddys21333/proxyendpoint-Noche-Cero',
         demo: null,
       },
-      media: { portada: null, alt: 'Diagrama del modelo SEIR de Noche Cero', capturas: [] },
+      media: {
+        portada: null,
+        alt: 'Diagrama del modelo SEIR de Noche Cero',
+        capturas: [
+          { src: '/proyectos/noche-cero/simulacion.webp', titulo: 'Simulación en el mapa', alt: 'Panel de Noche Cero con el mapa del brote y los indicadores de la simulación', descripcion: 'Mapa del brote, estado de la población y herramientas de escenario.' },
+        ],
+      },
     },
   ],
   seccionLandings: {
     etiqueta: '// LANDINGS',
-    titulo: 'Landings con dirección de arte.',
+    titulo: 'Tu web, tu estilo',
     descripcion:
-      'Piezas de una sola página para marcas que necesitan vender una experiencia, no solo existir. Abre la galería para recorrer cada landing en escritorio.',
+      'Experiencias digitales diseñadas para comunicar la identidad de cada marca, presentar su propuesta y guiar al visitante. Entra a la galería para verlas completas.',
   },
   landings: [
     {
@@ -239,7 +275,7 @@ export const contenidoEs = {
       categoria: 'Landing · Bar de música en vivo',
       resumen: 'Bar ficticio en Urdesa con estética de cartel grunge y copy guayaquileño.',
       descripcion:
-        'Landing de una sola página para un bar de música en vivo. El concepto imita un cartel impreso pegado a la pared: papel crema con grano, tinta y bermellón, tipografía de cartel y formularios demo con validación en cliente.',
+        'Landing de una sola página para un bar de música en vivo. La idea imita un cartel pegado a la pared: papel crema con grano, tinta y bermellón, tipografía de cartel y formularios demo que validan en el navegador.',
       stack: ['Vite', 'JavaScript', 'CSS', '@fontsource'],
       repositorio: 'https://github.com/cristhianl10/grunge-landing',
       portada: '/landings/la-caldera/hero.webp',
@@ -259,7 +295,7 @@ export const contenidoEs = {
       categoria: 'Landing · Retiros de surf y bienestar',
       resumen: 'Casa de retiros frente al Pacífico en Olón, con reserva de cupos y fotografía tropical.',
       descripcion:
-        'Landing de una sola página para una casa de retiros en Olón. Paleta salvia y bosque, composición costera y selección de cupos con formulario local que confirma sin backend.',
+        'Landing de una sola página para una casa de retiros en Olón. Paleta salvia y bosque, composición costera y reserva de cupos con un formulario local que confirma sin backend.',
       stack: ['Vite', 'React', 'CSS'],
       repositorio: 'https://github.com/cristhianl10/nature-landing',
       portada: '/landings/marea/hero.webp',
@@ -276,16 +312,16 @@ export const contenidoEs = {
   ],
   experiencia: {
     etiqueta: '// EXPERIENCIA',
-    titulo: 'Experiencia profesional.',
+    titulo: 'Dónde he trabajado',
     descripcion:
-      'Experiencia en Global Hitss Ecuador desde septiembre de 2026: microservicios Java, migraciones y despliegues controlados.',
+      'Desde septiembre de 2026 trabajo en Global Hitss Ecuador, manteniendo microservicios Java y acompañando migraciones y despliegues controlados.',
     puestos: [
       {
         empresa: 'Global Hitss Ecuador',
         rol: 'Pasante de Desarrollo de Software',
         periodo: 'Sep 2026 — Actualidad',
         resumen:
-          'Desarrollo microservicios y modernizo aplicaciones Java del cliente.',
+          'Desarrollo microservicios y modernizo aplicaciones Java para el cliente.',
         puntos: [
           'Microservicios con Spring Boot y APIs REST.',
           'Migraciones Java y gestión de ambientes.',
@@ -297,14 +333,14 @@ export const contenidoEs = {
   },
   perfil: {
     etiqueta: '// PERFIL',
-    titulo: 'Perfil',
-    descripcion: 'Quién soy, cómo investigo y qué formación sostiene mi trabajo.',
+    titulo: 'Sobre mí',
+    descripcion: 'Cómo trabajo, qué investigo y qué estoy estudiando.',
   },
   ux: {
     etiqueta: '// UX RESEARCH',
-    titulo: 'Investigación y diseño UX.',
+    titulo: 'Investigación y diseño UX',
     descripcion:
-      'Investigación cualitativa y diseño de interfaces en proyectos académicos.',
+      'Investigación cualitativa y diseño de interfaces en proyectos de la universidad.',
     casos: [
       {
         nombre: 'Catequesis',
@@ -329,10 +365,10 @@ export const contenidoEs = {
     ],
   },
   sobreMi: {
-    titulo: 'Del dato a la interfaz.',
+    titulo: 'De los datos a la pantalla',
     parrafos: [
-      'Me interesa construir software de extremo a extremo: reglas de negocio, datos e interfaz bien delimitados. Disfruto convertir requisitos ambiguos en modelos claros y flujos testeables.',
-      'Conecto backend e interfaz, y aplico UX Research para entender el problema antes de implementar.',
+      'Estudio Ingeniería de Software y me apasiona la tecnología como herramienta para resolver problemas y mejorar la vida de las personas.',
+      'Disfruto crear software orientado al usuario que no solo funcione bien, sino que también sea confiable, intuitivo y fácil de usar. Creo que la tecnología debe estar al servicio de las personas, facilitando sus tareas y aportando valor en cada interacción.',
     ],
     aspectos: ['Desarrollo full stack', 'Arquitectura de software', 'Lógica de negocio', 'Investigación UX'],
   },
@@ -341,7 +377,7 @@ export const contenidoEs = {
     programa: 'Ingeniería en Software',
     institucion: 'Universidad de Guayaquil',
     periodo: '2023 — Actualidad',
-    estado: 'Cursando Ingeniería en Software.',
+    estado: 'Actualmente curso Ingeniería en Software.',
     idiomasTitulo: 'Idiomas',
     hitosTitulo: 'Cursos y certificaciones',
     hitos: [
@@ -351,9 +387,9 @@ export const contenidoEs = {
   },
   contacto: {
     etiqueta: '// CONTACTO',
-    titulo: 'Contacto profesional',
+    titulo: 'Hablemos',
     descripcion:
-      'Revisa mis repositorios, mi perfil profesional o escríbeme por correo.',
+      'El código está en GitHub. Si prefieres escribirme, mi correo está a un clic.',
     correoEtiqueta: 'Correo',
     ubicacionEtiqueta: 'Ubicación',
   },

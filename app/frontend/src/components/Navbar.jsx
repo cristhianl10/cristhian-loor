@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Briefcase, Layers, Mail, Menu, Moon, Sun, User, X } from './Icono';
+import { Briefcase, Layers, Layout, Mail, Menu, Moon, Sun, User, X } from './Icono';
 
 const ICONOS = {
   '#proyectos': Layers,
+  '#landings': Layout,
   '#experiencia': Briefcase,
   '#perfil': User,
   '#contacto': Mail,

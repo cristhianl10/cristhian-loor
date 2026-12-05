@@ -3,7 +3,7 @@ export const contenidoEn = {
   metadata: {
     title: 'Cristhian Loor | Full Stack Developer',
     description:
-      'Cristhian Loor’s portfolio: full stack developer with a backend foundation in Java, Spring Boot, and C#/.NET, building APIs, data flows, and interfaces.',
+      'Cristhian Loor’s portfolio: a full stack developer focused on backend with Java, Spring Boot, and C#/.NET, building REST APIs, databases, and web applications.',
     author: 'Cristhian José Loor Quimí',
     url: 'https://cristhian-loor.vercel.app/en',
     image: 'https://cristhian-loor.vercel.app/social-card.png',
@@ -23,7 +23,7 @@ export const contenidoEn = {
     { etiqueta: 'Projects', destino: '#proyectos' },
     { etiqueta: 'Landings', destino: '#landings' },
     { etiqueta: 'Experience', destino: '#experiencia' },
-    { etiqueta: 'Profile', destino: '#perfil' },
+    { etiqueta: 'About', destino: '#perfil' },
   ],
   interfaz: {
     saltarContenido: 'Skip to main content',
@@ -36,7 +36,7 @@ export const contenidoEn = {
     enlacesPrincipales: 'Primary links',
     tecnologias: 'Technologies',
     tecnologiasProyecto: 'Project technologies',
-    aspectosDestacados: 'Technical highlights',
+    aspectosDestacados: 'Technical details',
     rolesImplementados: 'Implemented roles',
     responsabilidades: 'Responsibilities',
     capas: 'Layers',
@@ -54,7 +54,7 @@ export const contenidoEn = {
     verDemo: 'View demo',
     verApi: 'View API',
     verDocumentacion: 'View documentation',
-    demoProximamente: 'Demo coming soon',
+    galeriaProyecto: 'Project screenshots',
     verGaleria: 'View gallery',
     abrirGaleria: 'Open gallery',
     cerrarGaleria: 'Close gallery',
@@ -65,14 +65,14 @@ export const contenidoEn = {
     correoCopiado: 'Email copied',
   },
   presentacion: {
-    etiqueta: '// FULL STACK — BACKEND + INTERFACE',
+    etiqueta: '// FULL STACK DEVELOPMENT',
     descripcion:
-      'Full stack development with a strong backend foundation: REST APIs, authentication, databases, and CI/CD. I connect business logic, persistence, and interface work into complete, maintainable flows.',
+      'I build complete applications: APIs, databases, and what you see on screen. I’m comfortable on the backend, but I care that everything works well when people use it.',
     panel: {
       titulo: 'Technical focus',
       nucleo: 'Full Stack',
-      principales: ['Java / Spring Boot', 'C# / .NET', 'Interfaces'],
-      flujo: ['Interface', 'API', 'Data'],
+      principales: ['Design / UX', 'Frontend / Next.js', 'Backend / .NET', 'Data / SQL'],
+      flujo: ['Design', 'Code', 'Deploy'],
     },
     capasVisual: ['Business', 'Domain', 'Application', 'API'],
     acciones: {
@@ -95,15 +95,15 @@ export const contenidoEn = {
     'Jenkins',
   ],
   seccionProyectos: {
-    etiqueta: '// WORK',
-    titulo: 'Selected work.',
+    etiqueta: '// PROJECTS',
+    titulo: 'What I’ve built',
     descripcion:
-      'APIs, business rules, persistence, and interface. Open a project to see its architecture, decisions, and links.',
+      'APIs, business rules, and data. Open a project to see how it’s put together and what decisions shaped it.',
     grupos: {
       fullstack: {
         etiqueta: '// FULL STACK',
         titulo: 'Full stack projects',
-        descripcion: 'Business logic, APIs, data, and interface. Each project shows its architecture, decisions, and links.',
+        descripcion: 'Business logic, APIs, and data. Each project shows how it’s put together and what decisions shaped it.',
       },
     },
   },
@@ -112,12 +112,12 @@ export const contenidoEn = {
       id: 'payflow',
       indice: '01',
       nombre: 'PayFlow — Digital wallet',
-      tipo: 'Atomic and idempotent transfers',
-      resumen: 'Atomic and idempotent transfers with a ledger and JWT.',
+      tipo: 'A wallet for moving money with confidence',
+      resumen: 'Account-to-account transfers with consistent balances and clear history.',
       descripcion:
-        'A demo digital wallet with user registration, account-to-account transfers, and transaction history. The focus is keeping balances consistent and ensuring a transfer never runs twice.',
+        'A demo digital wallet for sending money between accounts, reviewing activity, and keeping every operation trustworthy. The product prevents duplicate transfers and balance mismatches.',
       explicacionVisual:
-        'The operation runs atomically and idempotently; a ledger records every movement to prevent duplicates and balance mismatches.',
+        'Each operation runs once and atomically. A ledger records every movement to prevent duplicates and balance mismatches.',
       tecnologias: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker', 'Flyway'],
       destacados: [
         'Atomic and idempotent operations backed by a ledger to prevent duplicate transfers and balance mismatches.',
@@ -134,19 +134,37 @@ export const contenidoEn = {
         demo: 'https://payflow-alpha-brown.vercel.app',
         api: 'https://payflow-backend-p76b.onrender.com',
       },
-      media: { portada: null, alt: 'PayFlow atomic transfer diagram', capturas: [] },
+      media: {
+        portada: null,
+        alt: 'PayFlow atomic transfer diagram',
+        capturas: [
+          { src: '/proyectos/payflow/01-bienvenida.webp', titulo: 'Welcome', alt: 'PayFlow welcome screen', descripcion: 'Wallet access with sign-in and account creation.' },
+          { src: '/proyectos/payflow/02-iniciar-sesion.webp', titulo: 'Sign in', alt: 'PayFlow sign-in form', descripcion: 'Access with email and password.' },
+          { src: '/proyectos/payflow/03-registro.webp', titulo: 'Sign up', alt: 'PayFlow sign-up form', descripcion: 'Account creation with data validation.' },
+          { src: '/proyectos/payflow/04-recuperar-contrasena.webp', titulo: 'Forgot password', alt: 'PayFlow password recovery screen', descripcion: 'Request a recovery email.' },
+          { src: '/proyectos/payflow/05-restablecer-contrasena.webp', titulo: 'Reset password', alt: 'PayFlow reset password screen', descripcion: 'Set a new password.' },
+          { src: '/proyectos/payflow/06-verificar-email.webp', titulo: 'Verify email', alt: 'PayFlow email verification screen', descripcion: 'Confirm the account from the email.' },
+          { src: '/proyectos/payflow/07-panel-general-inicial.webp', titulo: 'Initial dashboard', alt: 'PayFlow dashboard after signing in', descripcion: 'Wallet summary and recent activity.' },
+          { src: '/proyectos/payflow/08-enviar-dinero.webp', titulo: 'Send money', alt: 'PayFlow send money form', descripcion: 'Recipient, amount, and reference.' },
+          { src: '/proyectos/payflow/09-revisar-transferencia.webp', titulo: 'Review transfer', alt: 'PayFlow transfer review screen', descripcion: 'Confirm the details before sending.' },
+          { src: '/proyectos/payflow/10-comprobante-transferencia.webp', titulo: 'Receipt', alt: 'PayFlow transfer receipt', descripcion: 'Transfer result with its receipt.' },
+          { src: '/proyectos/payflow/11-beneficiarios.webp', titulo: 'Beneficiaries', alt: 'PayFlow beneficiaries list', descripcion: 'Saved contacts for future transfers.' },
+          { src: '/proyectos/payflow/12-transferencias-programadas.webp', titulo: 'Scheduled transfers', alt: 'PayFlow scheduled transfers list', descripcion: 'Future-dated transfers and their status.' },
+          { src: '/proyectos/payflow/13-panel-general.webp', titulo: 'Dashboard', alt: 'PayFlow full dashboard', descripcion: 'Full wallet and activity view.' },
+        ],
+      },
     },
     {
       id: 'ibatch',
       indice: '02',
       nombre: 'iBatch Financial Operations',
-      tipo: 'CSV transaction processing',
-      resumen: 'Asynchronous CSV processing with auditing and paginated queries.',
+      tipo: 'A console for processing financial uploads',
+      resumen: 'Large uploads with visible progress, clear errors, and traceability.',
       reconocimiento: 'Second place at the Hackathon',
       contexto:
         'Built during a Hackathon organized by Universidad Politécnica Salesiana together with ÉPICO Guayaquil.',
       descripcion:
-        'A platform to upload, validate, and process CSV files with financial transactions, with progress tracking, auditing, and paginated queries.',
+        'An operations console for uploading transaction files, tracking processing progress, and reviewing errors without losing traceability. Teams can browse the records and audit every upload.',
       tecnologias: ['Java', 'Spring Boot', 'Spring Data JDBC', 'MySQL'],
       destacados: [
         'Asynchronous processing of large uploads and batch record insertion.',
@@ -164,16 +182,22 @@ export const contenidoEn = {
         api: 'https://ibatch-backend.onrender.com',
         documentacion: 'https://github.com/cristhianl10/iBatch#readme',
       },
-      media: { portada: null, alt: 'iBatch transaction processing diagram', capturas: [] },
+      media: {
+        portada: null,
+        alt: 'iBatch transaction processing diagram',
+        capturas: [
+          { src: '/proyectos/ibatch/home.webp', titulo: 'Sign in', alt: 'iBatch sign-in screen', descripcion: 'Operational access to the processing console.' },
+        ],
+      },
     },
     {
       id: 'banco-horizonte',
       indice: '03',
       nombre: 'Banco Horizonte — Claims Management',
-      tipo: 'Priority rules, SLAs, and status flow',
-      resumen: 'Bank claims with priority rules, SLAs, and a controlled status flow.',
+      tipo: 'A center for organizing and resolving claims',
+      resumen: 'Claims management with clear priorities and follow-up through resolution.',
       descripcion:
-        'A platform to register, assign, and track bank claims. Priority is not assigned in isolation: it comes from business rules that also determine the SLA and shape the subsequent flow.',
+        'A claims management center for registering, assigning, and tracking bank claims. It helps teams handle urgent cases first and keep every request under control through resolution.',
       explicacionVisual:
         'Rules accumulate criteria; the resulting priority determines the SLA before the claim continues through a controlled status flow.',
       tecnologias: ['C#', 'ASP.NET Core', 'PostgreSQL', 'Supabase'],
@@ -195,17 +219,23 @@ export const contenidoEn = {
         api: 'https://banco-horizonte-api.onrender.com',
         documentacion: 'https://github.com/cristhianl10/banco-horizonte-reclamos/tree/main/docs',
       },
-      media: { portada: null, alt: 'Bank claims workflow diagram', capturas: [] },
+      media: {
+        portada: null,
+        alt: 'Bank claims workflow diagram',
+        capturas: [
+          { src: '/proyectos/banco-horizonte/reclamos.webp', titulo: 'Secure access', alt: 'Banco Horizonte access screen', descripcion: 'Entry to the claims operations center.' },
+        ],
+      },
     },
     {
       id: 'noche-cero',
       indice: '04',
       nombre: 'Noche Cero — Epidemiological simulation',
-      tipo: 'Hackathon finalist',
-      resumen: 'SEIR simulation to compare vaccination strategies.',
+      tipo: 'A tool for comparing outbreak scenarios',
+      resumen: 'Vaccination strategy analysis to support public decision-making.',
       reconocimiento: 'Hackathon finalist',
       descripcion:
-        'A web application that simulates a fictional outbreak with a SEIR model and compares vaccination strategies for a city government.',
+        'An analysis tool that helps a city government compare vaccination strategies during a fictional outbreak and make decisions across different scenarios.',
       explicacionVisual:
         'The SEIR engine simulates vaccination scenarios; NumPy optimization reduces computation time without changing the results, verified by hash.',
       tecnologias: ['Python', 'NumPy', 'AWS', 'Terraform'],
@@ -223,14 +253,20 @@ export const contenidoEn = {
         repositorio: 'https://github.com/Freddys21333/proxyendpoint-Noche-Cero',
         demo: null,
       },
-      media: { portada: null, alt: 'Noche Cero SEIR model diagram', capturas: [] },
+      media: {
+        portada: null,
+        alt: 'Noche Cero SEIR model diagram',
+        capturas: [
+          { src: '/proyectos/noche-cero/simulacion.webp', titulo: 'Map simulation', alt: 'Noche Cero panel with the outbreak map and simulation indicators', descripcion: 'Outbreak map, population status, and scenario tools.' },
+        ],
+      },
     },
   ],
   seccionLandings: {
     etiqueta: '// LANDINGS',
-    titulo: 'Landings with art direction.',
+    titulo: 'Your web, your style',
     descripcion:
-      'Single-page pieces for brands that need to sell an experience, not just exist. Open the gallery to walk through each landing on desktop.',
+      'Two single-page sites, each with its own tone: a rock bar in Urdesa and a retreat house in Olón. Open the gallery to see them in full.',
   },
   landings: [
     {
@@ -239,7 +275,7 @@ export const contenidoEn = {
       categoria: 'Landing · Live music bar',
       resumen: 'Fictional bar in Urdesa with a grunge poster aesthetic and local voice.',
       descripcion:
-        'Single-page landing for a live music bar. The concept mimics a printed poster pasted on a wall: cream paper with grain, ink and crimson, poster type, and demo forms that validate on the client.',
+        'A single-page landing for a live music bar. The idea mimics a printed poster pasted on a wall: cream paper with grain, ink and crimson, poster type, and demo forms that validate in the browser.',
       stack: ['Vite', 'JavaScript', 'CSS', '@fontsource'],
       repositorio: 'https://github.com/cristhianl10/grunge-landing',
       portada: '/landings/la-caldera/hero.webp',
@@ -259,7 +295,7 @@ export const contenidoEn = {
       categoria: 'Landing · Surf and wellness retreat',
       resumen: 'Retreat house on the Pacific in Olón, with spot booking and tropical photography.',
       descripcion:
-        'Single-page landing for a retreat house in Olón. Sage and forest palette, coastal composition, and spot selection with a local form that confirms without a backend.',
+        'A single-page landing for a retreat house in Olón. Sage and forest palette, coastal composition, and spot booking with a local form that confirms without a backend.',
       stack: ['Vite', 'React', 'CSS'],
       repositorio: 'https://github.com/cristhianl10/nature-landing',
       portada: '/landings/marea/hero.webp',
@@ -276,9 +312,9 @@ export const contenidoEn = {
   ],
   experiencia: {
     etiqueta: '// EXPERIENCE',
-    titulo: 'Professional experience.',
+    titulo: 'Where I’ve worked',
     descripcion:
-      'Experience at Global Hitss Ecuador since September 2026: Java microservices, migrations, and controlled releases.',
+      'Since September 2026 I’ve been working at Global Hitss Ecuador, maintaining Java microservices and supporting migrations and controlled releases.',
     puestos: [
       {
         empresa: 'Global Hitss Ecuador',
@@ -297,14 +333,14 @@ export const contenidoEn = {
   },
   perfil: {
     etiqueta: '// PROFILE',
-    titulo: 'Profile',
-    descripcion: 'Who I am, how I research, and the education behind my work.',
+    titulo: 'About me',
+    descripcion: 'How I work, what I research, and what I’m studying.',
   },
   ux: {
     etiqueta: '// UX RESEARCH',
-    titulo: 'Research and UX design.',
+    titulo: 'UX research and design',
     descripcion:
-      'Qualitative research and interface design in academic projects.',
+      'Qualitative research and interface design in university projects.',
     casos: [
       {
         nombre: 'Catequesis',
@@ -329,10 +365,10 @@ export const contenidoEn = {
     ],
   },
   sobreMi: {
-    titulo: 'From data to interface.',
+    titulo: 'From data to screen',
     parrafos: [
-      'I like building software end to end: well-defined business rules, data, and interface. I enjoy turning ambiguous requirements into clear models and testable flows.',
-      'I connect backend and interface work, and apply UX Research to understand the problem before implementing.',
+      'I like building software end to end: business rules, data, and screen cleanly separated. I enjoy turning confusing requirements into something clear and easy to test.',
+      'I work between the backend and the interface, and I use UX research to understand the problem before writing code.',
     ],
     aspectos: ['Full stack development', 'Software architecture', 'Business logic', 'UX research'],
   },
@@ -341,7 +377,7 @@ export const contenidoEn = {
     programa: 'Software Engineering',
     institucion: 'Universidad de Guayaquil',
     periodo: '2023 — Present',
-    estado: 'Studying Software Engineering.',
+    estado: 'I’m currently studying Software Engineering.',
     idiomasTitulo: 'Languages',
     hitosTitulo: 'Courses and certifications',
     hitos: [
@@ -351,9 +387,9 @@ export const contenidoEn = {
   },
   contacto: {
     etiqueta: '// CONTACT',
-    titulo: 'Professional contact',
+    titulo: 'Let’s talk',
     descripcion:
-      'Explore my repositories, view my profile, or send me an email.',
+      'The code is on GitHub. If you’d rather write to me, my email is one click away.',
     correoEtiqueta: 'Email',
     ubicacionEtiqueta: 'Location',
   },

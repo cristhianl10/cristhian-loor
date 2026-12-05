@@ -19,17 +19,17 @@ for (const language of ['es', 'en']) {
         await page.screenshot({ path: testInfo.outputPath('viewport.png') });
 
         const payflow = page.locator('#boton-payflow');
-        await payflow.click();
+        await page.locator('[role="dialog"] .boton-icono').click();
         await expect(payflow).toHaveAttribute('aria-expanded', 'true');
-        await expect(page.locator('#detalle-payflow')).toBeVisible();
-        await expect(page.locator('#detalle-payflow .proyecto-descripcion')).toContainText(language === 'es' ? /billetera digital/i : /digital wallet/i);
+        await expect(page.locator('[role="dialog"]')).toBeVisible();
+        await expect(page.locator('[role="dialog"] .proyecto-descripcion')).toContainText(language === 'es' ? /billetera digital/i : /digital wallet/i);
         await payflow.click();
-        await expect(page.locator('#detalle-payflow')).toHaveCount(0);
+        await expect(page.locator('[role="dialog"]')).toHaveCount(0);
 
         const noche = page.locator('#boton-noche-cero');
         await noche.click();
         await expect(noche).toHaveAttribute('aria-expanded', 'true');
-        await expect(page.locator('#detalle-noche-cero .proyecto-demo-pendiente')).toHaveText(language === 'es' ? 'Demo próximamente' : 'Demo coming soon');
+        await expect(page.locator('[role="dialog"]')).not.toContainText(language === 'es' ? 'Demo próximamente' : 'Demo coming soon');
 
         const ux = page.locator('.ux-caso').first();
         await ux.locator('summary').click();
@@ -50,7 +50,7 @@ for (const language of ['es', 'en']) {
 
         await noche.click();
         await ux.locator('summary').click();
-        await expect(page.locator('#detalle-noche-cero')).toHaveCount(0);
+        await expect(page.locator('[role="dialog"]')).toHaveCount(0);
 
         const cards = await page.locator('.proyecto-tarjeta').evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().width));
         expect(Math.max(...cards) - Math.min(...cards)).toBeLessThan(2);
@@ -118,12 +118,12 @@ test('mobile menu and open project pass WCAG A/AA checks', async ({ page }) => {
   expect(audit.violations.map(v => v.id)).toEqual([]);
   await page.keyboard.press('Escape');
   await page.locator('#boton-payflow').click();
-  await expect(page.locator('#detalle-payflow')).toBeVisible();
+  await expect(page.locator('[role="dialog"]')).toBeVisible();
   audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(audit.violations.map(v => v.id)).toEqual([]);
   await page.locator('#boton-payflow').focus();
   await page.keyboard.press('Escape');
-  await expect(page.locator('#detalle-payflow')).toHaveCount(0);
+  await expect(page.locator('[role="dialog"]')).toHaveCount(0);
   await expect(page.locator('#boton-payflow')).toBeFocused();
 });
 
@@ -147,6 +147,38 @@ test('default motion, skip link, theme and language controls remain usable', asy
   const ux = page.locator('.ux-caso').first();
   await ux.locator('summary').click();
   await expect(ux.locator('.ux-puntos')).toBeVisible();
+});
+
+test('project screenshots are shown when the project opens', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/es');
+  await page.locator('#boton-payflow').click();
+  const detalle = page.locator('[role="dialog"]');
+  await expect(detalle).toBeVisible();
+  await expect(detalle.getByRole('button', { name: /Ver capturas/i })).toHaveCount(0);
+  const galeria = detalle.locator('.proyecto-galeria');
+  await expect(galeria).toBeVisible();
+  await expect(galeria.locator('.proyecto-galeria-cabecera .mono')).toHaveText('1 / 13');
+  await expect(galeria.locator('.proyecto-galeria-info .mono')).toHaveText('Bienvenida');
+  await galeria.getByRole('button', { name: /Imagen siguiente/i }).click();
+  await expect(galeria.locator('.proyecto-galeria-cabecera .mono')).toHaveText('2 / 13');
+  await expect(galeria.locator('.proyecto-galeria-info .mono')).toHaveText('Iniciar sesión');
+  await galeria.locator('.proyecto-galeria-miniaturas button').nth(2).click();
+  await expect(galeria.locator('.proyecto-galeria-cabecera .mono')).toHaveText('3 / 13');
+  await expect(galeria.locator('.proyecto-galeria-info .mono')).toHaveText('Registro');
+  await galeria.locator('.proyecto-galeria-visor').focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(galeria.locator('.proyecto-galeria-cabecera .mono')).toHaveText('2 / 13');
+
+  await page.locator('[role="dialog"] .boton-icono').click();
+  await page.locator('#boton-noche-cero').click();
+  const detalleNoche = page.locator('[role="dialog"]');
+  await expect(detalleNoche).toBeVisible();
+  const galeriaNoche = detalleNoche.locator('.proyecto-galeria');
+  await expect(galeriaNoche).toBeVisible();
+  await expect(galeriaNoche.locator('.proyecto-galeria-flecha')).toHaveCount(0);
+  await expect(galeriaNoche.locator('.proyecto-galeria-miniaturas')).toHaveCount(0);
+  await expect(galeriaNoche.locator('.proyecto-galeria-info .mono')).toHaveText('Simulación en el mapa');
 });
 
 test('copy email gives feedback and writes the address', async ({ page, context }) => {

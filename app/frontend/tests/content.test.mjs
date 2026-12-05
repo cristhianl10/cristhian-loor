@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { fileURLToPath, URL } from 'node:url';
 import { contenidoEs } from '../src/content/es.js';
 import { contenidoEn } from '../src/content/en.js';
 
@@ -33,6 +35,18 @@ for (const [locale, content] of [['es', contenidoEs], ['en', contenidoEn]]) {
     assert.equal(content.tecnologias, undefined);
     assert.equal(content.metodologia, undefined);
     assert.ok(!content.navegacion.some(({ destino }) => destino === '#tecnologias' || destino === '#formacion'));
+  });
+  test(`${locale}: project screenshots`, () => {
+    for (const proyecto of content.proyectos) {
+      const capturas = proyecto.media?.capturas ?? [];
+      assert.ok(capturas.length > 0, `${proyecto.id} needs screenshots`);
+      for (const { src, alt, titulo, descripcion } of capturas) {
+        assert.match(src, /^\/proyectos\/[a-z-]+\/[a-z0-9-]+\.webp$/);
+        assert.ok(alt && titulo && descripcion);
+        const ruta = fileURLToPath(new URL(`../public${src}`, import.meta.url));
+        assert.ok(existsSync(ruta), `${src} should exist`);
+      }
+    }
   });
   test(`${locale}: landings showcase`, () => {
     assert.ok(content.navegacion.some(({ destino }) => destino === '#landings'));

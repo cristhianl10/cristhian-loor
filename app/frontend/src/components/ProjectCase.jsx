@@ -1,4 +1,5 @@
 import { Check } from './Icono';
+import GaleriaProyecto from './GaleriaProyecto';
 
 function VisualProyecto({ visual }) {
   if (visual.tipo === 'capas') {
@@ -44,6 +45,8 @@ function ProjectCase({ proyecto, interfaz }) {
         <ul>{proyecto.destacados.map((destacado) => <li key={destacado}><Check aria-hidden="true" size={16} /><span>{destacado}</span></li>)}</ul>
       </section>
 
+      <GaleriaProyecto proyecto={proyecto} interfaz={interfaz} />
+
       <div className="proyecto-caso-lateral">
         <div className="proyecto-arquitectura">
           <VisualProyecto visual={proyecto.visual} />
@@ -52,9 +55,9 @@ function ProjectCase({ proyecto, interfaz }) {
         </div>
 
         <div className="proyecto-enlaces" aria-label={interfaz.enlacesProyecto}>
-          {proyecto.enlaces?.demo ? <a className="boton boton-principal" href={proyecto.enlaces.demo} target="_blank" rel="noopener noreferrer">{interfaz.verDemo}</a> : <span className="proyecto-demo-pendiente" aria-label={interfaz.demoProximamente}>{interfaz.demoProximamente}</span>}
+          {proyecto.enlaces?.demo && <a className="boton boton-principal" href={proyecto.enlaces.demo} target="_blank" rel="noopener noreferrer">{interfaz.verDemo}</a>}
           {proyecto.enlaces?.api && <a className="boton boton-secundario" href={proyecto.enlaces.api} target="_blank" rel="noopener noreferrer">{interfaz.verApi}</a>}
-          {proyecto.enlaces?.repositorio && <a className="boton boton-secundario" href={proyecto.enlaces.repositorio} target="_blank" rel="noopener noreferrer">{interfaz.verCodigo}</a>}
+          {proyecto.enlaces?.repositorio && <a className={`boton ${proyecto.enlaces?.demo ? 'boton-secundario' : 'boton-principal'}`} href={proyecto.enlaces.repositorio} target="_blank" rel="noopener noreferrer">{interfaz.verCodigo}</a>}
           {proyecto.enlaces?.documentacion && <a className="boton boton-secundario proyecto-documentacion" href={proyecto.enlaces.documentacion} target="_blank" rel="noopener noreferrer">{interfaz.verDocumentacion}</a>}
         </div>
       </div>
