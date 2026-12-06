@@ -33,8 +33,12 @@
 }
 
 .marca { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding-inline: 10px 6px; text-decoration: none; }
-.marca-texto { color: var(--texto); font-family: var(--fuente-titulos); font-size: 0.94rem; font-weight: 700; letter-spacing: -0.035em; white-space: nowrap; }
+.marca-texto { color: var(--texto); font-family: 'Audiowide', var(--fuente-titulos); font-size: 0.78rem; font-weight: 400; letter-spacing: -0.025em; white-space: nowrap; }
 .marca-texto span { color: var(--menta); }
+.marca-apellido { position: relative; display: inline-block; text-shadow: 0 0 3px color-mix(in srgb, var(--menta) 60%, transparent), 0 0 12px color-mix(in srgb, var(--menta) 32%, transparent); }
+.marca-apellido::before,
+.marca-apellido::after { inset: 14% -8% 0; opacity: 0.28; filter: blur(7px); }
+.marca-apellido::after { inset: -12% -5% 20%; opacity: 0.2; filter: blur(6px); }
 .marca:hover .marca-texto { color: var(--menta); }
 .marca:hover .marca-texto span { color: var(--texto); }
 

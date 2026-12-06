@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Briefcase, Layers, Layout, Mail, Menu, Moon, Sun, User, X } from './Icono';
+import { Briefcase, Layers, Mail, Menu, Moon, Sun, User, X } from './Icono';
 
 const ICONOS = {
   '#proyectos': Layers,
-  '#landings': Layout,
   '#experiencia': Briefcase,
-  '#perfil': User,
+  '#sobre-mi': User,
   '#contacto': Mail,
 };
 
@@ -39,15 +38,30 @@ function Navbar({ enlaces, interfaz, idioma, tema, cambiarIdioma, cambiarTema })
   useEffect(() => {
     const destinos = [...enlaces.map(({ destino }) => destino.slice(1)), 'contacto'];
     const secciones = destinos.map((id) => document.getElementById(id)).filter(Boolean);
-    const observador = new IntersectionObserver(
-      (entradas) => {
-        const visible = entradas.find((entrada) => entrada.isIntersecting);
-        if (visible) setSeccionActiva(`#${visible.target.id}`);
-      },
-      { rootMargin: '-28% 0px -62% 0px' },
-    );
-    secciones.forEach((seccion) => observador.observe(seccion));
-    return () => observador.disconnect();
+    let frame = 0;
+
+    const actualizarSeccionActiva = () => {
+      frame = 0;
+      const umbral = Math.min(220, window.innerHeight * 0.35);
+      let activa = '';
+      for (const seccion of secciones) {
+        if (seccion.getBoundingClientRect().top <= umbral) activa = `#${seccion.id}`;
+      }
+      setSeccionActiva((actual) => actual === activa ? actual : activa);
+    };
+
+    const solicitarActualizacion = () => {
+      if (!frame) frame = window.requestAnimationFrame(actualizarSeccionActiva);
+    };
+
+    actualizarSeccionActiva();
+    window.addEventListener('scroll', solicitarActualizacion, { passive: true });
+    window.addEventListener('resize', solicitarActualizacion);
+    return () => {
+      window.removeEventListener('scroll', solicitarActualizacion);
+      window.removeEventListener('resize', solicitarActualizacion);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, [enlaces]);
 
   const etiquetaIdioma = idioma === 'es' ? interfaz.cambiarAIngles : interfaz.cambiarAEspanol;
@@ -60,7 +74,7 @@ function Navbar({ enlaces, interfaz, idioma, tema, cambiarIdioma, cambiarTema })
   return (
     <header className="cabecera">
       <nav className="navegacion" ref={navegacion} aria-label={interfaz.navegacionPrincipal}>
-        <a className="marca" href="#inicio" aria-label={interfaz.irInicio}><span className="marca-texto">Cristhian <span>Loor</span></span></a>
+        <a className="marca" href="#sobre-mi" aria-label={interfaz.irPerfil} onClick={() => setSeccionActiva('#sobre-mi')}><span className="marca-texto">Cristhian <span className="marca-apellido apellido-electrizante">Loor</span></span></a>
         <div className={`menu ${abierto ? 'menu-abierto' : ''}`} id="menu-principal">
           {destinos.map((enlace) => {
             const Icono = ICONOS[enlace.destino] ?? Layers;

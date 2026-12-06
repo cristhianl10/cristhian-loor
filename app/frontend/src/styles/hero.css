@@ -26,6 +26,7 @@ h1, h2, h3, h4 { font-family: var(--fuente-titulos); }
 
 .hero h1 {
   margin: 14px 0 0;
+  font-family: 'Audiowide', var(--fuente-titulos);
   font-size: clamp(3.4rem, 8vw, 7rem);
   line-height: 0.98;
   letter-spacing: -0.06em;
@@ -34,8 +35,47 @@ h1, h2, h3, h4 { font-family: var(--fuente-titulos); }
 }
 
 .hero h1 .apellido {
+  position: relative;
+  display: inline-block;
+  font-family: inherit;
+  letter-spacing: -0.025em;
+  line-height: 1;
   color: var(--menta);
-  text-shadow: 0 0 34px color-mix(in srgb, var(--menta) 38%, transparent);
+  text-shadow: 0 0 22px color-mix(in srgb, var(--menta) 42%, transparent), 0 0 52px color-mix(in srgb, var(--menta) 22%, transparent);
+}
+
+.apellido-electrizante::before,
+.apellido-electrizante::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 20% -4% 4%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--menta) 22%, transparent);
+  filter: blur(22px);
+  opacity: 0.7;
+  pointer-events: none;
+  animation: pulso-electrico 2.4s ease-in-out infinite;
+}
+
+.apellido-electrizante::after {
+  inset: -8% -2% 26%;
+  background: color-mix(in srgb, var(--azul) 18%, transparent);
+  filter: blur(16px);
+  animation-delay: -1.1s;
+}
+
+@keyframes pulso-electrico {
+  0%, 100% { opacity: 0.35; transform: scaleX(0.94); }
+  18% { opacity: 0.8; transform: scaleX(1.02); }
+  21% { opacity: 0.42; }
+  24% { opacity: 0.92; transform: scaleX(1); }
+  58% { opacity: 0.55; transform: scaleX(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apellido-electrizante::before,
+  .apellido-electrizante::after { animation: none; opacity: 0.55; }
 }
 
 .hero-rol { margin: 20px 0 0; color: var(--texto); font-family: var(--fuente-titulos); font-size: clamp(1.05rem, 1.8vw, 1.4rem); font-weight: 600; letter-spacing: -0.02em; }

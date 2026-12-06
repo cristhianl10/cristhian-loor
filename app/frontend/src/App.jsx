@@ -15,6 +15,7 @@ import {
   MapPin,
 } from './components/Icono';
 import MotionController from './components/MotionController';
+import FlipCard from './components/FlipCard';
 import Navbar from './components/Navbar';
 import Landings from './components/Landings';
 import ProjectGrid from './components/ProjectGrid';
@@ -71,9 +72,8 @@ function Hero({ contenido, tema }) {
   return (
     <section className="hero" id="inicio" aria-labelledby="titulo-principal">
       <div className="hero-contenido">
-        <p className="hero-etiqueta mono">{presentacion.etiqueta}</p>
         <p className="hero-ubicacion"><MapPin aria-hidden="true" size={15} />{persona.ubicacion}</p>
-        <h1 id="titulo-principal">{primero} <span className="apellido">{resto.join(' ')}</span></h1>
+        <h1 id="titulo-principal">{primero} <span className="apellido apellido-electrizante">{resto.join(' ')}</span></h1>
         <p className="hero-rol">{persona.rol}</p>
         <p className="hero-descripcion">{presentacion.descripcion}</p>
         <div className="hero-acciones" aria-label={interfaz.enlacesPrincipales}>
@@ -152,55 +152,62 @@ function Experiencia({ contenido }) {
   );
 }
 
-function Perfil({ contenido }) {
+function Perfil({ contenido, seccion = 'todo' }) {
   const { perfil, sobreMi, ux, formacion, persona, interfaz } = contenido;
+  const herramientasUx = [...new Set(ux.casos.flatMap(({ tecnologias }) => tecnologias))];
+  const mostrar = (nombre) => seccion === 'todo' || seccion === nombre;
   return (
-    <section className="seccion perfil" id="perfil" aria-labelledby="titulo-perfil">
-      <SectionHeading id="titulo-perfil" etiqueta={perfil.etiqueta} titulo={perfil.titulo} descripcion={perfil.descripcion} />
-      <div className="perfil-reticula">
-        <div className="perfil-bloque perfil-sobre" data-reveal="flow">
-          <h3>{sobreMi.titulo}</h3>
-          {sobreMi.parrafos.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}
-          <div className="sobre-mi-principios" aria-label={interfaz.aspectosInteres}>{sobreMi.aspectos.map((item) => <span key={item}><Check aria-hidden="true" size={16} />{item}</span>)}</div>
-        </div>
-
-        <div className="perfil-bloque perfil-ux">
-          <h3>{ux.titulo}</h3>
-          <p className="perfil-intro">{ux.descripcion}</p>
-          <div className="perfil-ux-lista">
-            {ux.casos.map((caso) => (
-              <details className="ux-caso" key={caso.nombre}>
-                <summary>
-                  <span className="ux-caso-cabecera"><span className="mono ux-tipo">{caso.tipo}</span><strong>{caso.nombre}</strong></span>
-                  <ChevronDown aria-hidden="true" size={18} />
-                </summary>
-                <div className="ux-caso-cuerpo">
-                  <ul className="ux-puntos">
-                    {caso.puntos.map((punto) => <li key={punto}><Check aria-hidden="true" size={16} /><span>{punto}</span></li>)}
-                  </ul>
-                  <Etiquetas items={caso.tecnologias} etiqueta={interfaz.tecnologias} />
-                </div>
-              </details>
-            ))}
+    <>
+      {mostrar('sobre') && <section className="seccion perfil" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+        <SectionHeading id="titulo-sobre-mi" etiqueta={perfil.etiqueta} titulo={perfil.titulo} descripcion={perfil.descripcion} />
+        <div className="perfil-reticula perfil-reticula-sobre">
+          <div className="perfil-bloque perfil-sobre" data-reveal="flow">
+            {sobreMi.parrafos.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}
+            <div className="sobre-mi-principios" aria-label={interfaz.aspectosInteres}>{sobreMi.aspectos.map((item) => <span key={item}><Check aria-hidden="true" size={16} />{item}</span>)}</div>
+          </div>
+          <div className="perfil-foto" aria-label="Tarjeta de presentación de Cristhian Loor">
+            <FlipCard
+              ariaLabel="Voltear tarjeta de presentación de Cristhian Loor"
+              height="100%"
+              front={<div className="perfil-foto-placeholder"><span className="mono">CRISTHIAN LOOR</span><strong>Tu foto aquí</strong><small>La reemplazaremos cuando me la pases</small></div>}
+              back={<div><span className="mono">FULL STACK DEVELOPER</span><h3>Software con propósito</h3><p>Una tarjeta visual preparada para presentar tu identidad profesional.</p></div>}
+            />
           </div>
         </div>
+      </section>}
 
-        <div className="perfil-bloque perfil-formacion">
-          <h3>{formacion.titulo}</h3>
-          <div className="formacion">
-            <p className="mono formacion-etiqueta">{formacion.periodo}</p>
-            <h4>{formacion.programa}</h4>
-            <p className="formacion-institucion">{formacion.institucion}</p>
-            <p className="formacion-estado">{formacion.estado}</p>
-            <div className="idiomas"><h5>{formacion.idiomasTitulo}</h5>{persona.idiomas.map((idioma) => <p key={idioma}>{idioma}</p>)}</div>
+      {mostrar('ux') && <section className="seccion perfil" id="ux-research" aria-labelledby="titulo-ux">
+        <SectionHeading id="titulo-ux" etiqueta={ux.etiqueta} titulo={ux.titulo} descripcion={ux.descripcion} />
+        <div className="perfil-reticula perfil-reticula-ux">
+          <div className="perfil-bloque perfil-ux">
+            <div className="perfil-ux-lista">
+              {ux.casos.map((caso) => (
+                <details className="ux-caso" key={caso.nombre}>
+                  <summary><span className="ux-caso-cabecera"><span className="mono ux-tipo">{caso.tipo}</span><strong>{caso.nombre}</strong></span><ChevronDown aria-hidden="true" size={18} /></summary>
+                  <div className="ux-caso-cuerpo"><ul className="ux-puntos">{caso.puntos.map((punto) => <li key={punto}><Check aria-hidden="true" size={16} /><span>{punto}</span></li>)}</ul><Etiquetas items={caso.tecnologias} etiqueta={interfaz.tecnologias} /></div>
+                </details>
+              ))}
+            </div>
           </div>
-          <details className="formacion-hitos">
-            <summary>{formacion.hitosTitulo}<ChevronDown aria-hidden="true" size={18} /></summary>
-            <ol>{formacion.hitos.map((hito) => <li key={hito.titulo}><strong>{hito.titulo}</strong><span>{hito.descripcion}</span></li>)}</ol>
-          </details>
+          <aside className="perfil-bloque ux-herramientas">
+            <span className="mono ux-herramientas-etiqueta">// HERRAMIENTAS</span>
+            <h3>{ux.herramientasTitulo}</h3>
+            <p>{ux.herramientasDescripcion}</p>
+            <Etiquetas items={herramientasUx} etiqueta={interfaz.tecnologias} />
+          </aside>
         </div>
-      </div>
-    </section>
+      </section>}
+
+      {mostrar('formacion') && <section className="seccion perfil" id="formacion" aria-labelledby="titulo-formacion">
+        <SectionHeading id="titulo-formacion" etiqueta="// FORMACIÓN" titulo={formacion.titulo} descripcion={formacion.estado} />
+        <div className="perfil-reticula perfil-reticula-formacion">
+          <div className="perfil-bloque perfil-formacion">
+            <div className="formacion"><p className="mono formacion-etiqueta">{formacion.periodo}</p><h4>{formacion.programa}</h4><p className="formacion-institucion">{formacion.institucion}</p><div className="idiomas"><h5>{formacion.idiomasTitulo}</h5>{persona.idiomas.map((idioma) => <p key={idioma}>{idioma}</p>)}</div></div>
+            <details className="formacion-hitos" open><summary>{formacion.hitosTitulo}<ChevronDown aria-hidden="true" size={18} /></summary><ol>{formacion.hitos.map((hito) => <li key={hito.titulo}><strong>{hito.titulo}</strong><span>{hito.descripcion}</span></li>)}</ol></details>
+          </div>
+        </div>
+      </section>}
+    </>
   );
 }
 
@@ -340,10 +347,12 @@ function App() {
           <MotionController etiqueta={contenido.interfaz.progresoLectura} />
           <Hero contenido={contenido} tema={tema} />
           <TechMarquee items={contenido.stack} etiqueta={contenido.interfaz.tecnologias} />
+          <Perfil contenido={contenido} seccion="sobre" />
           <Proyectos contenido={contenido} />
           <Landings contenido={contenido} />
           <Experiencia contenido={contenido} />
-          <Perfil contenido={contenido} />
+          <Perfil contenido={contenido} seccion="ux" />
+          <Perfil contenido={contenido} seccion="formacion" />
           <Contacto contenido={contenido} />
         </main>
       </div>

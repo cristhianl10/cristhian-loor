@@ -56,7 +56,7 @@ for (const language of ['es', 'en']) {
         expect(Math.max(...cards) - Math.min(...cards)).toBeLessThan(2);
         expect(errors).toEqual([]);
 
-        for (const selector of ['.hero', '#proyectos', '.experiencia', '#perfil', '#contacto', '.pie-pagina']) {
+        for (const selector of ['.hero', '#proyectos', '.experiencia', '#sobre-mi', '#ux-research', '#formacion', '#contacto', '.pie-pagina']) {
           await page.locator(selector).screenshot({ path: testInfo.outputPath(`${selector.replace(/[.#]/g, '')}.png`), style: '.cabecera, .progreso-lectura { visibility: hidden; }' });
         }
       });
@@ -142,7 +142,7 @@ test('default motion, skip link, theme and language controls remain usable', asy
   const before = await page.locator('html').getAttribute('data-theme');
   await page.locator('.nav-tema').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', before === 'dark' ? 'light' : 'dark');
-  await page.locator('#perfil').scrollIntoViewIfNeeded();
+  await page.locator('#sobre-mi').scrollIntoViewIfNeeded();
   await expect(page.locator('.perfil-bloque').first()).toBeVisible();
   const ux = page.locator('.ux-caso').first();
   await ux.locator('summary').click();

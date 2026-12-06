@@ -11,7 +11,7 @@ export const contenidoEn = {
   persona: {
     nombreCompleto: 'Cristhian José Loor Quimí',
     nombreProfesional: 'Cristhian Loor',
-    rol: 'Full Stack Developer · Java / Spring Boot / .NET',
+    rol: 'Full Stack Developer · Next.js / Spring Boot / .NET',
     ubicacion: 'Guayaquil, Ecuador',
     correo: 'cristhian.loor05@outlook.com',
     github: 'https://github.com/cristhianl10',
@@ -21,13 +21,12 @@ export const contenidoEn = {
   },
   navegacion: [
     { etiqueta: 'Projects', destino: '#proyectos' },
-    { etiqueta: 'Landings', destino: '#landings' },
     { etiqueta: 'Experience', destino: '#experiencia' },
-    { etiqueta: 'About', destino: '#perfil' },
   ],
   interfaz: {
     saltarContenido: 'Skip to main content',
     irInicio: 'Go to the top',
+    irPerfil: 'Go to About me',
     abrirMenu: 'Open menu',
     cerrarMenu: 'Close menu',
     menuContacto: 'Contact',
@@ -341,6 +340,8 @@ export const contenidoEn = {
     titulo: 'UX research and design',
     descripcion:
       'Qualitative research and interface design in university projects.',
+    herramientasTitulo: 'Methods and tools',
+    herramientasDescripcion: 'Resources used to research, organize findings, and turn them into interfaces.',
     casos: [
       {
         nombre: 'Catequesis',

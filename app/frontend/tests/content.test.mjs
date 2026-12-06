@@ -25,16 +25,18 @@ for (const [locale, content] of [['es', contenidoEs], ['en', contenidoEn]]) {
     assert.ok(!/Angular|React|JavaScript|TypeScript/i.test(content.presentacion.descripcion));
     assert.ok(content.proyectos.every(({ resumen, tecnologias }) => resumen && tecnologias.length));
   });
-  test(`${locale}: profile merges UX and education`, () => {
+  test(`${locale}: profile keeps UX and education content under profile`, () => {
     assert.equal(content.ux.casos.length, 2);
     assert.ok(content.formacion.programa);
     assert.ok(content.formacion.hitosTitulo);
-    assert.ok(content.navegacion.some(({ destino }) => destino === '#perfil'));
+    assert.ok(!content.navegacion.some(({ destino }) => destino === '#sobre-mi'));
+    assert.ok(!content.navegacion.some(({ destino }) => destino === '#ux-research'));
+    assert.ok(!content.navegacion.some(({ destino }) => destino === '#formacion'));
   });
   test(`${locale}: redundant sections are gone`, () => {
     assert.equal(content.tecnologias, undefined);
     assert.equal(content.metodologia, undefined);
-    assert.ok(!content.navegacion.some(({ destino }) => destino === '#tecnologias' || destino === '#formacion'));
+    assert.ok(!content.navegacion.some(({ destino }) => destino === '#tecnologias'));
   });
   test(`${locale}: project screenshots`, () => {
     for (const proyecto of content.proyectos) {
@@ -49,7 +51,7 @@ for (const [locale, content] of [['es', contenidoEs], ['en', contenidoEn]]) {
     }
   });
   test(`${locale}: landings showcase`, () => {
-    assert.ok(content.navegacion.some(({ destino }) => destino === '#landings'));
+    assert.ok(!content.navegacion.some(({ destino }) => destino === '#landings'));
     assert.equal(content.landings.length, 2);
     assert.deepEqual(content.landings.map(({ id }) => id), ['la-caldera', 'marea']);
     for (const landing of content.landings) {

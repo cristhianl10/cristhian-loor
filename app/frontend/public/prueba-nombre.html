@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prueba de nombre — Cristhian Loor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=DM+Mono:wght@400;500&family=Oxanium:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root { color-scheme: dark; --bg: #050608; --muted: #a4acba; --mint: #84f5ce; --violet: #b4a2ff; --line: rgba(255,255,255,.12); }
+      * { box-sizing: border-box; }
+      body { min-height: 100vh; margin: 0; padding: 32px; color: #f4f7fb; background: radial-gradient(circle at 50% -10%, rgba(132,245,206,.11), transparent 34rem), var(--bg); font-family: 'Space Grotesk', system-ui, sans-serif; }
+      main { width: min(1080px, 100%); margin: auto; }
+      .intro { margin-bottom: 42px; }
+      h1 { max-width: 720px; margin: 14px 0 10px; font-size: clamp(2.4rem, 7vw, 5.8rem); line-height: .98; letter-spacing: -.06em; }
+      .intro p { max-width: 620px; margin: 0; color: var(--muted); line-height: 1.6; }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .sample { position: relative; min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(22px, 4vw, 38px); overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: rgba(255,255,255,.035); }
+      .sample::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 75% 25%, rgba(132,245,206,.1), transparent 38%); pointer-events: none; }
+      .label { position: relative; color: var(--muted); font: 500 .75rem 'DM Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
+      .name { position: relative; margin: 28px 0 0; font-size: clamp(2rem, 5vw, 4rem); line-height: .95; letter-spacing: -.06em; }
+      .name span { color: var(--mint); }
+      .mono .name { font-family: 'Oxanium', sans-serif; font-weight: 600; letter-spacing: -.04em; }
+      .arcade .name { font-family: 'Audiowide', sans-serif; font-size: clamp(1.65rem, 4vw, 3.2rem); letter-spacing: .02em; }
+      .electric .name span { text-shadow: 0 0 8px var(--mint), 0 0 26px var(--mint), 0 0 52px rgba(132,245,206,.6); animation: flicker 2.2s infinite; }
+      .electric .name::after { content: ''; position: absolute; z-index: -1; inset: 10% -4% -20%; background: rgba(132,245,206,.16); filter: blur(25px); border-radius: 50%; animation: pulse 2.2s ease-in-out infinite; }
+      .violet .name span { color: var(--violet); text-shadow: 0 0 22px rgba(180,162,255,.8); }
+      .arcade.electric .name span { color: var(--mint); text-shadow: 0 0 2px #fff, 0 0 5px var(--mint), 0 0 13px var(--mint), 0 0 28px rgba(132,245,206,.4); animation: electric-arcade 1.15s steps(6, end) infinite; }
+      .arcade.electric .name::after { inset: -8% -4% -18%; background: rgba(132,245,206,.13); filter: blur(22px); opacity: .42; animation: electric-cloud 1.15s ease-in-out infinite; }
+      .note { position: relative; margin: 24px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+      @keyframes flicker { 0%, 17%, 20%, 62%, 100% { opacity: 1; } 18%, 19%, 63% { opacity: .58; } }
+      @keyframes pulse { 0%, 100% { opacity: .35; transform: scaleX(.92); } 50% { opacity: .8; transform: scaleX(1.04); } }
+      @keyframes electric-arcade {
+        0%, 100% { opacity: 1; filter: brightness(1); }
+        17% { opacity: .65; filter: brightness(1.35); }
+        19% { opacity: 1; filter: brightness(1); }
+        43% { opacity: .8; filter: brightness(1.7); }
+        46% { opacity: 1; filter: brightness(1.05); }
+        72% { opacity: .55; filter: brightness(1.9); }
+        75% { opacity: 1; filter: brightness(1); }
+      }
+      @keyframes electric-cloud {
+        0%, 100% { opacity: .45; transform: scale(.9) skewX(-2deg); }
+        35% { opacity: .55; transform: scale(1.03) skewX(2deg); }
+        70% { opacity: .36; transform: scale(.98) skewX(-1deg); }
+      }
+      @media (max-width: 700px) { body { padding: 20px; } .grid { grid-template-columns: 1fr; } .sample { min-height: 210px; } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="intro">
+        <h1>Una firma eléctrica, sin perder claridad.</h1>
+        <p>Compara fuentes y niveles de energía para decidir cómo presentar tu nombre. La recomendación es la opción 3: técnica, memorable y todavía profesional.</p>
+      </section>
+      <section class="grid" aria-label="Variantes del nombre">
+        <article class="sample clean">
+          <div class="label">01 · base editorial</div>
+          <div class="name">Cristhian <span>Loor</span></div>
+          <p class="note">Space Grotesk: limpia, sólida y compatible con el portfolio actual.</p>
+        </article>
+        <article class="sample mono">
+          <div class="label">02 · técnico refinado</div>
+          <div class="name">Cristhian <span>Loor</span></div>
+          <p class="note">Oxanium: más tecnológica, pero todavía legible y sobria.</p>
+        </article>
+        <article class="sample electric">
+          <div class="label">03 · recomendado · glow eléctrico</div>
+          <div class="name">Cristhian <span>Loor</span></div>
+          <p class="note">Nombre claro + energía controlada en el apellido. Futurista elegante.</p>
+        </article>
+        <article class="sample arcade electric">
+          <div class="label">04 · experimental</div>
+          <div class="name">Cristhian <span>Loor</span></div>
+          <p class="note">Audiowide y violeta: más llamativa, menos adecuada para el tono profesional.</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
