@@ -90,8 +90,7 @@
 .proyecto-modal .proyecto-galeria-info { grid-area: info; align-self: center; padding: 18px 4px 18px 8px; }
 .proyecto-modal .proyecto-galeria-miniaturas { grid-area: thumbs; }
 .proyecto-modal .proyecto-galeria-visor { height: clamp(300px, 52vw, 620px); }
-.proyecto-modal-enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 0; }
-.proyecto-modal-enlaces .landing-modal-repo { flex: 0 0 auto; min-height: 32px; margin-top: 0; padding: 8px 0 0; border-top: 0; }
+.proyecto-modal-enlaces { display: grid; gap: 10px; margin-top: auto; }
 
 .proyecto-tarjeta-detalle { padding: 0 24px 24px; border-top: 1px solid var(--linea); }
 
