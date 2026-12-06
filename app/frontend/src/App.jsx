@@ -136,15 +136,21 @@ function Experiencia({ contenido }) {
             <header className="experiencia-cabecera">
               <div>
                 <h3>{puesto.rol}</h3>
-                <p className="experiencia-empresa">{puesto.empresa}</p>
               </div>
-              <p className="experiencia-periodo mono">{puesto.periodo}</p>
             </header>
             <p className="experiencia-resumen">{puesto.resumen}</p>
             <ul className="experiencia-puntos" aria-label={interfaz.responsabilidades}>
               {puesto.puntos.map((punto) => <li key={punto}><span>{punto}</span></li>)}
             </ul>
             <Etiquetas items={puesto.tecnologias} etiqueta={interfaz.tecnologias} />
+            <div className="experiencia-enlaces" aria-label="Enlaces de la empresa">
+              <a className="experiencia-enlace experiencia-enlace-hitss" href="https://www.hitss.com/" target="_blank" rel="noreferrer" aria-label="Global Hitss Ecuador, sitio web">
+                <img src="/hitss-logo.png" alt="Hitss" />
+              </a>
+              <a className="experiencia-enlace experiencia-enlace-linkedin" href="https://www.linkedin.com/company/hitssecuador/posts/?feedView=all" target="_blank" rel="noreferrer" aria-label="Global Hitss Ecuador en LinkedIn">
+                <Linkedin size={17} aria-hidden="true" />
+              </a>
+            </div>
           </article>
         ))}
       </div>
