@@ -328,6 +328,41 @@
   scrollbar-width: thin;
 }
 
+:root[data-theme='light'] .landing-modal { background: rgba(15, 23, 42, 0.42); }
+:root[data-theme='light'] .landing-modal-dialogo {
+  color: var(--texto);
+  background: var(--capsula);
+  border-color: var(--linea);
+  box-shadow: 0 40px 120px rgba(15, 23, 42, 0.24);
+}
+:root[data-theme='light'] .landing-modal-cabecera,
+:root[data-theme='light'] .landing-modal-lateral { border-color: var(--linea); }
+:root[data-theme='light'] .landing-modal-cerrar {
+  color: var(--texto);
+  background: var(--superficie-suave);
+  border-color: var(--chip-borde);
+}
+:root[data-theme='light'] .landing-modal-cerrar:hover,
+:root[data-theme='light'] .landing-modal-flecha:hover { background: var(--hover); border-color: var(--linea-activa); }
+:root[data-theme='light'] .landing-modal-visor {
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(8, 115, 90, 0.08), transparent 70%), #e8eef5;
+}
+:root[data-theme='light'] .landing-modal-visor img { border-color: var(--linea); box-shadow: 0 24px 70px rgba(15, 23, 42, 0.14); }
+:root[data-theme='light'] .landing-modal-flecha,
+:root[data-theme='light'] .landing-modal-contador {
+  color: var(--texto);
+  background: rgba(255, 255, 255, 0.86);
+  border-color: var(--chip-borde);
+}
+:root[data-theme='light'] .landing-modal-texto p { color: var(--texto); }
+:root[data-theme='light'] .landing-modal-descripcion { color: var(--texto-suave); }
+:root[data-theme='light'] .landing-modal-lateral .etiquetas li {
+  color: var(--texto-suave);
+  background: var(--chip);
+  border-color: var(--chip-borde);
+}
+:root[data-theme='light'] .landing-modal-repo { color: var(--texto); border-color: var(--linea); }
+
 .landing-miniatura {
   flex: 0 0 auto;
   width: 104px;
