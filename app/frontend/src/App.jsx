@@ -172,12 +172,9 @@ function Perfil({ contenido, seccion = 'todo' }) {
             <div className="sobre-mi-principios" aria-label={interfaz.aspectosInteres}>{sobreMi.aspectos.map((item) => <span key={item}><Check aria-hidden="true" size={16} />{item}</span>)}</div>
           </div>
           <div className="perfil-foto" aria-label="Tarjeta de presentación de Cristhian Loor">
-            <FlipCard
-              ariaLabel="Voltear tarjeta de presentación de Cristhian Loor"
-              height="100%"
-              front={<div className="perfil-foto-imagen"><img src="/foto_carne.png" alt="Retrato de Cristhian Loor" /></div>}
-              back={<div><span className="mono">FULL STACK DEVELOPER</span><h3>Software con propósito</h3><p>Una tarjeta visual preparada para presentar tu identidad profesional.</p></div>}
-            />
+            <div className="perfil-foto-contenedor">
+              <div className="perfil-foto-imagen"><img src="/foto_carne.png" alt="Retrato de Cristhian Loor" /></div>
+            </div>
           </div>
         </div>
       </section>}

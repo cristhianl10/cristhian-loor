@@ -11,7 +11,7 @@
 .sobre-mi-principios svg { color: var(--menta); }
 .perfil-foto { min-width: 0; width: min(100%, 260px); display: block; justify-self: center; margin-top: -120px; }
 .perfil-foto { min-height: 0; display: flex; align-self: stretch; align-items: stretch; }
-.perfil-foto .flip-card { width: 100%; height: auto; aspect-ratio: 3 / 4; max-height: none; }
+.perfil-foto-contenedor { width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid var(--linea); border-radius: var(--radio-lg); box-shadow: 0 8px 30px var(--sombra); }
 .perfil-foto-placeholder { display: grid; gap: 8px; place-items: center; padding: 24px; color: var(--texto-suave); text-align: center; }
 .perfil-foto-placeholder strong { color: var(--texto); font-size: 1.3rem; }
 .perfil-foto-placeholder small { color: var(--texto-tenue); }
@@ -109,7 +109,7 @@
   .perfil-reticula { grid-template-columns: 1fr; }
   .perfil-reticula-sobre { grid-template-columns: 1fr; }
   .perfil-foto { width: min(100%, 220px); justify-self: center; margin-top: 0; }
-  .perfil-foto .flip-card { width: 100%; height: auto; aspect-ratio: 3 / 4; }
+  .perfil-foto-contenedor { width: 100%; aspect-ratio: 3 / 4; }
   .perfil-formacion { grid-column: auto; }
   .perfil-formacion { grid-template-columns: 1fr; }
   .perfil-reticula-ux { grid-template-columns: 1fr; }
