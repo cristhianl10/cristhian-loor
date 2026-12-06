@@ -169,7 +169,7 @@ function Perfil({ contenido, seccion = 'todo' }) {
             <FlipCard
               ariaLabel="Voltear tarjeta de presentación de Cristhian Loor"
               height="100%"
-              front={<div className="perfil-foto-placeholder"><span className="mono">CRISTHIAN LOOR</span><strong>Tu foto aquí</strong><small>La reemplazaremos cuando me la pases</small></div>}
+              front={<div className="perfil-foto-imagen"><img src="/foto_carne.png" alt="Retrato de Cristhian Loor" /></div>}
               back={<div><span className="mono">FULL STACK DEVELOPER</span><h3>Software con propósito</h3><p>Una tarjeta visual preparada para presentar tu identidad profesional.</p></div>}
             />
           </div>
